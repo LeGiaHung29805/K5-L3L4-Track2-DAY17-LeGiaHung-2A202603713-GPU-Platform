@@ -1,0 +1,71 @@
+{
+  "recorded_by": "Codex execution assistant",
+  "verified_at_utc": "2026-12-01T15:05:46.355021+00:00",
+  "cp3": {
+    "matrix_cells_valid": 12,
+    "predictions_unchanged_sha256": "6af5f0ebcdca5e3611ac3dceee53e9da355d3b1bd40df0ad5bb942daff5d4dd4",
+    "predictions_commit_before_first_measurement": "ef7f6d2",
+    "raw_matrix_scaling_fit_unchanged": true
+  },
+  "cp4": {
+    "processed_once": 6000,
+    "missing": 0,
+    "duplicates": 0,
+    "imbalance": 1.0253333333333334,
+    "cpu_policy_unchanged": true,
+    "same_trace_and_cold_start": true,
+    "kind": "deterministic simulation, not live",
+    "cpu_cost": 24700.600000000002,
+    "queue_cost": 395.4,
+    "cpu_p95_wait_s": 142,
+    "queue_p95_wait_s": 2,
+    "generalisation_cases_better_than_cpu": 60,
+    "functional_tests_passed": 10,
+    "source_snapshot": "submission/s2/code_snapshots/cp4_queue_v1"
+  },
+  "s2_export": {
+    "path": "results/s2.json",
+    "all_five_sources_match": true
+  },
+  "frozen_files_verified": 15,
+  "findings_links_verified": 30,
+  "s2_public_script_estimate": {
+    "earned": 30,
+    "possible": 30,
+    "items": {
+      "s2.predictions saved before measuring": {
+        "earned": 3,
+        "possible": 3
+      },
+      "s2.matrix: 12/12 cells ran": {
+        "earned": 6,
+        "possible": 6
+      },
+      "s2.demo_spawn runs under spawn": {
+        "earned": 3,
+        "possible": 3
+      },
+      "s2.shard: every parcel exactly once": {
+        "earned": 4,
+        "possible": 4
+      },
+      "s2.shard: imbalance 1.03× (≤ 1.25)": {
+        "earned": 3,
+        "possible": 3
+      },
+      "s2.queue policy cost vs reference on public seeds (×1.24, ×0.90, ×1.05, ×0.94, ×1.07, ×0.87; ≤ ×1.25 = full)": {
+        "earned": 8,
+        "possible": 8
+      },
+      "s2.w1 scaling curve measured (efficiency shape checked by TA)": {
+        "earned": 3,
+        "possible": 3
+      }
+    }
+  },
+  "pending": [
+    "Student authorship review and TA oral explanation",
+    "CP5 design and individual report; no remote publication authorized"
+  ]
+}
+CP3_CP4_VERIFICATION_OK

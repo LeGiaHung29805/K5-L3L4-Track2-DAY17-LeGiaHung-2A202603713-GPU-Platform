@@ -1,6 +1,6 @@
-# S2 · FINDINGS — phần CP3
+# S2 · FINDINGS — CP3 và CP4
 
-**Nguồn tác giả:** Codex soạn tài liệu và dự đoán ban đầu theo yêu cầu trực tiếp của học viên, từ phép đo trên máy local của LeGiaHung. Đây là nội dung AI hỗ trợ, cần học viên kiểm chứng và giải thích; `RULES.md` yêu cầu dự đoán/phân tích của học viên. Tài liệu này không xác nhận điều kiện tác giả hoặc điểm TA. CP4 chưa nằm trong phạm vi thực hiện hiện tại.
+**Nguồn tác giả:** Codex soạn tài liệu và dự đoán ban đầu theo yêu cầu trực tiếp của học viên, từ phép đo trên máy local của LeGiaHung. Đây là nội dung AI hỗ trợ, cần học viên kiểm chứng và giải thích; `RULES.md` yêu cầu dự đoán/phân tích của học viên. Tài liệu này không xác nhận điều kiện tác giả hoặc điểm TA. Phần CP4 được bổ sung sau khi chạy shard và các mô phỏng, giữ nguyên toàn bộ dự đoán CP3 ban đầu.
 
 ## 1. Điều kiện và lịch sử
 
@@ -84,9 +84,101 @@ Tăng 4 → 8 process chỉ tăng speed-up khoảng 4,4%, trong khi hiệu suấ
 
 [Kiểm tra hàm fit](../../results/s2/run_fit_checks.log) phục hồi đúng tham số từ dữ liệu mô hình tổng hợp và từ chối đầu vào không hợp lệ. Dữ liệu tổng hợp chỉ dùng kiểm tra công thức, không được dùng thay cho phép đo máy thật.
 
-## 5. Phạm vi CP4 còn lại
+## 5. CP4 — Chia dữ liệu và autoscale
 
-Chưa thực hiện shard, autoscale CPU/queue hoặc so sánh policy A/B trong yêu cầu CP3 này. Chưa export `results/s2.json` tổng hợp để tránh nhận bản CP3 là toàn bộ S2. Phần so sánh policy của FINDINGS sẽ bổ sung sau các phép đo CP4; giữ nguyên dự đoán matrix khi tiếp tục.
+### 5.1. Hai lỗi shard và bằng chứng trước/sau
+
+[Starter shard](../../results/s2/before_cp4/shard.json) xử lý đúng một lần **284/6.000** kiện, có **2066 mã kiện bị xử lý nhiều lần và **3650 kiện bị mất. `duplicates` đếm số mã kiện có số lần xử lý >1, không phải tổng số thao tác dư.
+
+Hai nguyên nhân độc lập:
+
+1. `hash(key)` của Python được salt khác nhau giữa các interpreter. Với spawn, mỗi process tự phân công từ toàn bộ danh sách nhưng có thể tính rank khác nhau cho cùng khóa, gây mất/trùng.
+2. Khóa chỉ lấy depot gom quá nhiều kiện vào một nhóm; HCM/HN có phân bố lệch. Chỉ thay hash ổn định vẫn chưa giải quyết lệch tải khi khóa vẫn quá thô.
+
+Sửa [shard.py](../../lab/s2/shard.py): dùng nguyên parcel ID gồm depot–route–sequence làm khóa, SHA256 trên UTF-8 rồi đổi digest thành số nguyên modulo n. Với cùng ID và n, rank nhất quán giữa process; hash phân tán cả các kiện cùng depot. Không đặt PYTHONHASHSEED chung để che lỗi.
+
+[Shard sau sửa](../../results/s2/shard.json), **6000/6.000** kiện đúng một lần, mất **0**, trùng **0**:
+
+| Rank | Số kiện |
+|---:|---:|
+| 0 | 1513 |
+| 1 | 1485 |
+| 2 | 1464 |
+| 3 | 1538 |
+
+Imbalance = max số kiện / (6.000/4) = **1.025333×**, đạt giới hạn ≤1,25×. Thời gian wall của lượt này là **1.9767 s**, gồm startup process và checksum do runner thực hiện. Đây là độ cân bằng theo số kiện, chưa chứng minh cân bằng chi phí nếu mỗi kiện có kích thước hoặc thời gian xử lý khác nhau.
+
+[Kiểm tra CP4](../../results/s2/run_cp4_functional_checks.log) xác nhận rank giống nhau ở ba interpreter có PYTHONHASHSEED khác nhau, kiểm phân bố trên năm seed dữ liệu khác và các n=2/4/8/16, cùng các trường hợp n không hợp lệ. Mọi rank phải dùng cùng số shard n; thay n giữa lúc xử lý cần cơ chế phối hợp riêng mà bài này chưa cài đặt.
+
+### 5.2. Policy A — CPU baseline vì sao không tăng worker
+
+Policy CPU tham chiếu được giữ nguyên. Trong replay, công việc IO-bound có CPU tối đa khoảng 15% khi worker bận hoàn toàn, trong khi target CPU là 60%. Hàng đợi dài không làm CPU vượt target, nên baseline xuất phát một worker và không có quyết định scale-up. Worker Running/starting vẫn tốn chi phí nhưng chỉ worker Ready mới phục vụ được task.
+
+Đây là kết luận từ [sim.py](../../lab/s2/sim.py) và timeline của lượt đo, không phải khẳng định rằng CPU luôn là metric không phù hợp cho mọi ứng dụng.
+
+### 5.3. Policy B — Ước lượng từ hàng đợi và cold start
+
+Chỉ thay hàm `policy_queue` trong [policy.py](../../lab/s2/policy.py); giữ Obs, constants và policy_cpu của đề. Bản code được lưu trước phép đo tại commit **7c546f2**, [snapshot](code_snapshots/cp4_queue_v1/policy.py) và [execution log](RUN_LOG.jsonl).
+
+Ký hiệu q là task đang chờ, c là capacity task/s/worker, R là worker Ready, P là worker đang Starting, Δt là khoảng giữa hai quan sát. Khi có backlog, ước lượng:
+
+```text
+arrival_rate = max(0, (q - q_prev)/Δt + min(R_prev, R)*c)
+rate = max(arrival_rate, 0.6*arrival_rate + 0.4*rate_prev)
+projected_backlog = q + max(0, rate - R*c)*T_cold
+horizon = max(DECIDE_EVERY, T_cold)
+needed_total = ceil((rate + projected_backlog/horizon)/c)
+```
+
+Ở quan sát đầu có backlog, dùng `R*c + q/DECIDE_EVERY` làm ước lượng khởi tạo. Ước lượng tăng ngay theo tải tăng và giảm có làm mượt. Đây là xấp xỉ: nếu queue mới xuất hiện giữa hai quan sát thì worker chưa chắc đã bận đủ cả Δt; code không biết arrival rate thật hoặc tương lai.
+
+- Đơn vị: q/horizon là task/s; cộng với rate rồi chia c cho ra số worker. `needed_total` là tổng worker mong muốn, không phải số cần cộng thêm vào R+P.
+- Pending workers được tính một lần trong `current=R+P`; không coi P đang phục vụ task ngay. Khi q>0, giữ ít nhất current để tránh hủy worker đang khởi động, đồng thời tăng nếu tổng nhu cầu cao hơn.
+- Khi q=0, chờ quiet window `max(15 s, T_cold)`. Còn starting thì giữ nguyên; sau quiet window giảm một worker mỗi lần quyết định 5 s, giữ tối thiểu một worker. Cách này hạn chế hủy startup và scale-down rồi phải trả lại cold start.
+- Kẹp kết quả trong giới hạn 1–16 của đề. Không đọc seed, MSSV, arrivals tương lai hoặc bảng reference cost trong policy.
+
+Dự báo backlog coi phần công suất thiếu hiện tại tiếp tục thiếu trong T_cold; không biết chính xác thời điểm từng worker đang Starting sẽ Ready. Nó có thể dự phòng quá nhiều nếu burst ngắn hơn cold start hoặc worker sắp Ready. Đây là đánh đổi giữa tiền worker và thời gian chờ, không phải bộ dự báo chính xác tải tương lai.
+
+### 5.4. So sánh A/B cùng điều kiện
+
+Các lệnh đã chạy tại root:
+
+```text
+python run.py s2 shard
+python run.py s2 autoscale --policy cpu
+python run.py s2 autoscale --policy queue
+python run.py s2 export
+```
+
+Đây là **mô phỏng deterministic bằng replay gốc**, không phải kết quả chạy cluster live. Hai policy dùng cùng seed **1519**, capacity 8 task/s/worker, trace 90 s và `T_cold = 0.2027124000 s` từ [S1 export](../../results/s1.json). Replay tiếp tục drain hàng đợi sau khi ngừng nhận task nên thời gian chạy mô hình có thể vượt 90 s. Độ phân giải replay là 1 s; cold 0,2027 s sẽ được quan sát Ready ở mốc giây kế tiếp, không phải mô phỏng dưới giây chính xác.
+
+| Metric | A: CPU | B: Queue |
+|---|---:|---:|
+| Task phục vụ | 1790 | 1790 |
+| p95 thời gian chờ s | 142.0 | 2.0 |
+| Tỷ lệ chờ >2 s | 92.6816% | 0.1117% |
+| Worker-seconds | 227.0 | 395.0 |
+| Late-task-seconds | 122368.0 | 2.0 |
+| Cost theo đề | 24700.6 | 395.4 |
+| Số lần đổi worker | 0 | 10 |
+
+Nguồn: [CPU raw](../../results/s2/autoscale_cpu_sim.json), [queue raw](../../results/s2/autoscale_queue_sim.json), [log CPU](../../results/s2/run_autoscale_cpu_sim.log), [log queue](../../results/s2/run_autoscale_queue_sim.log).
+
+Cost = worker-seconds + 0,2 × tổng max(wait−2, 0) theo từng task. Vì vậy A = 227 + 0,2×122.368 = 24.700,6; B = 395 + 0,2×2 = 395,4. Queue dùng thêm **168 worker-seconds** nhưng giảm **98.40%** cost tổng hợp nhờ giảm phạt chờ. Đây là đơn vị cost của lab, chưa phải hóa đơn tiền cloud.
+
+CPU có một worker và cần drain lâu; queue có nhiều worker hơn nhưng hoàn tất trace với ít chờ. Không chỉ so riêng worker-seconds để kết luận policy nào tiết kiệm theo hàm mục tiêu đã cho. p95 queue bằng 2 s cũng không có nghĩa mọi task đều đạt SLO: vẫn có một tỷ lệ nhỏ >2 s như bảng.
+
+### 5.5. Kiểm tra rộng hơn và giới hạn kết luận
+
+[Generalisation check](../../results/s2/policy_generalisation.json) chạy **60** tổ hợp: seed 23/47/83/101/211, cold 0,2027/10/20/40 s và capacity 4/8/16 task/s. Cả 60 tổ hợp phục vụ đủ arrivals và queue có cost thấp hơn CPU; tỉ số queue/CPU lớn nhất **0.5839**. Đây là so sánh với CPU ở các seed bổ sung, không phải biết trước đáp án hay reference policy của seed ẩn.
+
+Mười kiểm tra chức năng CP4 còn kiểm target có giới hạn, không sửa Obs đầu vào, queue tăng khi CPU thấp, pending không bị đếm hai lần và scale-down có cooldown. [Tự kiểm S2 gốc](../../results/s2/run_s2_public_check.log) đạt **30/30 điểm script**; riêng sáu case public của queue có tỉ số cost/reference khoảng **1,24 / 0,90 / 1,05 / 0,94 / 1,07 / 0,87**, đều trong ngưỡng 1,25. Chưa biết kết quả seed ẩn; mức gần 1,25 không phải bảo đảm an toàn trên mọi tải.
+
+Chưa chạy `--live`, chưa đo tác động mất worker, network failure hoặc capacity thay đổi theo thời gian. Startup thực tế còn có scheduling/import/khởi động process; mô phỏng chỉ dùng T_cold theo contract của đề. Các kết quả replay không phải SLA của một dịch vụ production.
+
+### 5.6. Kết quả tổng hợp
+
+[results/s2.json](../../results/s2.json) được xuất bằng CLI gốc, gồm matrix, scaling, shard và cả hai policy CPU/queue. Export lược bỏ timeline; raw JSON vẫn giữ timeline đầy đủ. [Dự đoán](predictions.yaml) và toàn bộ raw CP3 được giữ nguyên khi làm CP4. CP5 và báo cáo cá nhân chưa thực hiện trong phạm vi hiện tại.
 
 ## 6. Nguồn và công cụ
 
@@ -94,4 +186,5 @@ Chưa thực hiện shard, autoscale CPU/queue hoặc so sánh policy A/B trong 
 - [Python multiprocessing](https://docs.python.org/3.12/library/multiprocessing.html): spawn và import main an toàn.
 - [Python asyncio tasks](https://docs.python.org/3.12/library/asyncio-task.html): gather/cancellation.
 - [Python asyncio Semaphore](https://docs.python.org/3.12/library/asyncio-sync.html): giới hạn số coroutine trong vùng làm việc.
-- Codex hỗ trợ chọn dự đoán ban đầu, sửa code, chạy lệnh, fit và soạn tài liệu. Giữ nguyên số đo JSON do CLI gốc sinh ra; không có fixture hoặc chỉnh tay thời gian. Các diễn giải nguyên nhân có nêu giới hạn bằng chứng, không coi giả thuyết là kết luận profile đã chứng minh.
+- [Python hashlib](https://docs.python.org/3.12/library/hashlib.html): SHA256 ổn định trên cùng bytes đầu vào.
+- Codex hỗ trợ chọn dự đoán ban đầu, sửa code, chạy lệnh, fit, kiểm tra shard/policy và soạn tài liệu. Giữ nguyên số đo JSON do CLI gốc sinh ra; không có fixture hoặc chỉnh tay thời gian. Các diễn giải nguyên nhân có nêu giới hạn bằng chứng, không coi giả thuyết là kết luận profile đã chứng minh.

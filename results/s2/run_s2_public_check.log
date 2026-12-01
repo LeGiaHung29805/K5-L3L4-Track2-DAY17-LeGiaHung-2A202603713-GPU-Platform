@@ -1,0 +1,31 @@
+{
+  "s2.predictions saved before measuring": [
+    3,
+    3
+  ],
+  "s2.matrix: 12/12 cells ran": [
+    6,
+    6
+  ],
+  "s2.demo_spawn runs under spawn": [
+    3,
+    3
+  ],
+  "s2.shard: every parcel exactly once": [
+    4,
+    4
+  ],
+  "s2.shard: imbalance 1.03× (≤ 1.25)": [
+    3,
+    3
+  ],
+  "s2.queue policy cost vs reference on public seeds (×1.24, ×0.90, ×1.05, ×0.94, ×1.07, ×0.87; ≤ ×1.25 = full)": [
+    8,
+    8
+  ],
+  "s2.w1 scaling curve measured (efficiency shape checked by TA)": [
+    3,
+    3
+  ]
+}
+S2_SCRIPT_TOTAL 30 30

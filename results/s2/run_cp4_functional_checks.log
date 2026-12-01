@@ -1,0 +1,15 @@
+test_bounds_and_input_observation_not_mutated (__main__.PolicyChecks.test_bounds_and_input_observation_not_mutated) ... ok
+test_long_cold_start_and_pending_workers_are_protected (__main__.PolicyChecks.test_long_cold_start_and_pending_workers_are_protected) ... ok
+test_queue_pressure_scales_even_with_low_cpu (__main__.PolicyChecks.test_queue_pressure_scales_even_with_low_cpu) ... ok
+test_replay_serves_every_arrival_on_non_grading_seeds (__main__.PolicyChecks.test_replay_serves_every_arrival_on_non_grading_seeds) ... ok
+test_scale_down_waits_and_then_removes_one (__main__.PolicyChecks.test_scale_down_waits_and_then_removes_one) ... ok
+test_starting_workers_count_once_in_total_target (__main__.PolicyChecks.test_starting_workers_count_once_in_total_target) ... ok
+test_balance_on_other_data_seeds_and_shard_counts (__main__.ShardChecks.test_balance_on_other_data_seeds_and_shard_counts) ... ok
+test_digest_definition_and_worker_range (__main__.ShardChecks.test_digest_definition_and_worker_range) ... ok
+test_independent_interpreters_ignore_python_hash_seed (__main__.ShardChecks.test_independent_interpreters_ignore_python_hash_seed) ... ok
+test_invalid_shard_counts (__main__.ShardChecks.test_invalid_shard_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.482s
+
+OK
