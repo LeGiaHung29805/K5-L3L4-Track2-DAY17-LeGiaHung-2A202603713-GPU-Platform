@@ -6,6 +6,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 import urllib.request
+from submission.bonus.paths import result_path
 
 ROOT = Path(__file__).resolve().parents[2]
 URL = "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.pth"
@@ -27,7 +28,14 @@ def main():
                        "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
     result = {"created_utc": datetime.now(timezone.utc).isoformat(),
               "source_tag": "0.3.0", "source_commit": "419778480ab6ec0590e5d3831b3afb3b46ab2aa3", "assets": assets}
-    (ROOT / "results/yolox/assets.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    expected = ["9de513de589ac98bb92d3bca53b5af7b9acfa9b0bacb831f7999d0f7afaee8f0",
+                "5a9522051c3cec2bbd2f6323fccba32e8fbf3ddcc2b3e2fd46b04c720bc6f866"]
+    assert [asset["sha256"] for asset in assets] == expected, "Asset differs from the measured official release"
+    destination = result_path("yolox/assets.json")
+    if destination.exists():
+        assert json.loads(destination.read_text(encoding="utf-8"))["assets"] == assets
+    else:
+        destination.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2), flush=True)
 
 

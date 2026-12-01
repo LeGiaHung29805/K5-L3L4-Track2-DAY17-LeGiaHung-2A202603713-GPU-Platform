@@ -5,7 +5,7 @@
 [Báo cáo cá nhân](../report/individual/2A202603713_LeGiaHung.md) là điểm bắt đầu đọc bài.
 Repo cá nhân độc lập, không phải fork. Mốc CP1–CP5 đã công bố
 tại [b68b263](https://github.com/LeGiaHung29805/K5-L3L4-Track2-DAY17-LeGiaHung-2A202603713-GPU-Platform/commit/b68b263ec3c9db2dd0a5352516c0f0794584ee0a).
-Các commit sau mốc đó bổ sung hồ sơ bàn giao; giữ nguyên số đo và dự đoán ban đầu.
+Các commit sau mốc đó bổ sung hồ sơ và bonus local; giữ nguyên số đo core và dự đoán ban đầu.
 
 | Checkpoint | Bằng chứng chính | Kết quả kỹ thuật |
 |---|---|---|
@@ -14,6 +14,12 @@ Các commit sau mốc đó bổ sung hồ sơ bàn giao; giữ nguyên số đo 
 | CP3 | [Dự đoán](s2/predictions.yaml), [matrix](../results/s2/matrix.json), [scaling](../results/s2/scale_w1_processes.json), [fit](../results/s2/amdahl_fit.json) | Matrix 12/12; spawn đạt; Amdahl s≈19,49% |
 | CP4 | [FINDINGS](s2/FINDINGS.md), [shard](../results/s2/shard.json), [S2 export](../results/s2.json) | 6.000 kiện không mất/trùng; imbalance 1,025×; queue giảm cost mô phỏng |
 | CP5 | [DESIGN](s3/DESIGN.md), [design YAML](s3/design.yaml), [bốn manifest](s3/manifests/), [app](s3/app/README.md) | Đủ tám câu hỏi; có đo ứng dụng HTTP/CUDA thực và phân biệt giả định |
+
+## Bonus local
+
+[Hồ sơ bonus](bonus/README.md): YOLOX setup/tối ưu/ONNX CUDA, Gloo all-reduce
+và Python3.14t có số đo, tương ứng9điểm để xét; mục+1 driver có log cài đặt lịch sử
+và ladder sau cài wheel local, cần TA xác nhận tiêu chí tự cài.
 
 ## Tự kiểm và rubric
 

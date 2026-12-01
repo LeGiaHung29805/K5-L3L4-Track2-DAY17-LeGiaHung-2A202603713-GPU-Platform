@@ -74,16 +74,21 @@ Chưa chấm 13 J. Accuracy 37,55% chỉ hỗ trợ demo học tập có kiểm 
 đã đạt gate90% hoặc đã nghiệm thu SLO cho100camera. Đo app thật đáp ứng một phần
 bằng chứng thiết kế; không thay kết quả triển khai Linux/cluster/WAN.
 
-## 5. Bonus tối đa +10 — chưa tự nhận điểm
+## 5. Bonus tối đa +10 — bằng chứng local
 
 | Mục | Tối đa | Trạng thái |
 |---|---:|---|
-| YOLOX: setup / tối ưu / ONNX hoặc TensorRT | 6 | Chưa có bộ bằng chứng bonus tương ứng |
-| gloo all-reduce so với công thức ring | 2 | Chưa có lượt đo/phân tích bonus |
-| Ray hoặc Python3.14t, có số so sánh | 1 | Chưa có lượt đo/phân tích bonus |
-| Tự cài driver, CUDA, PyTorch local có ladder | 1 | Có CUDA/PyTorch chạy được; chưa có bằng chứng tự cài driver để nhận bonus |
+| YOLOX setup | 2 | [SETUP-yolox](../yolox/SETUP-yolox.md), tag/source/assets hash, forward CUDA thật |
+| YOLOX tối ưu | 2 | [RESULTS](../yolox/RESULTS.md), batch1/4/8, FP16/NHWC,31 mẫu sync, CPU preprocessing/NMS; tốt nhất2,172× |
+| ONNX GPU | 2 | [Raw](../../results/yolox/benchmark_onnx.json),213node CUDA, allclose1e-3,5detection,92,53ảnh/s |
+| Gloo/ring | 2 | [Phân tích](../bonus/RESULTS.md),2process,4payload, ping-pongB độc lập, kiểm tổng mọi phần tử |
+| Python3.14t | 1 | Cùng executable/W1, GIL1/0,3lượt,4threads nhanh3,260× giữa hai mode |
+| Driver/CUDA/PyTorch local | 1 cần xét | Log NVIDIA installer18/04/2025 thành công, cài lại wheelCUDA12.6 trong.venv và ladder đạt; log không chứng minh ai khởi tạo cài driver |
 
-Bonus không phải sản phẩm bắt buộc để đủ CP1–CP5. Không tính sẵn +10 vào tổng.
+[Audit bonus](../../results/bonus/verification.json) đạt; [mục lục/lệnh chạy lại](../bonus/README.md).
+Bằng chứng kỹ thuật bao phủ9điểm ở ba nhóm đầu; mục+1 cài đặt trình lịch sử để TA
+đối chiếu yêu cầu tự cài. Không tự kết luận đã được10điểm bonus. Raw core, dự đoán
+S2 và các file FROZEN giữ nguyên. Bonus tách khỏi67/67 D và33điểm J.
 
 ## 6. Kiểm tra và phần còn lại
 

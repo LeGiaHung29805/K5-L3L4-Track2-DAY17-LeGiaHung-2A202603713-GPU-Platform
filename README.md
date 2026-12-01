@@ -1,4 +1,4 @@
-# GPU Platform · CP1–CP5
+# GPU Platform · CP1–CP5 và bonus local
 
 **LeGiaHung · MSSV 2A202603713 · L3A · Day17 ngày 01/12/2026.**
 
@@ -11,6 +11,7 @@ Pipeline GPU, thực nghiệm song song trên CPU và thiết kế scale dịch 
 - [Báo cáo cá nhân](report/individual/2A202603713_LeGiaHung.md)
 - [Đối chiếu rubric đầy đủ](submission/s3/RUBRIC_REVIEW.md)
 - [Checklist và link LMS](submission/SUBMISSION_CHECKLIST.md)
+- [Bonus local: YOLOX, ONNX CUDA, Gloo, Python3.14t và ladder](submission/bonus/README.md)
 - [Nội dung chuẩn bị vấn đáp](submission/VIVA_GUIDE.md)
 - [Nguồn số liệu và công cụ sử dụng](submission/SOURCE_AND_TOOL_STATEMENT.md)
 
@@ -27,7 +28,8 @@ Pipeline GPU, thực nghiệm song song trên CPU và thiết kế scale dịch 
 
 Nguồn: [score_public.json](results/score_public.json), [log grade](results/s3/run_grade.log)
 và [kiểm tra bổ sung](results/verification_cp5.json). Điểm J/seed ẩn chưa có kết quả;
-ngưỡng GPU của đề chưa hiệu chuẩn. Chưa tự nhận bonus hoặc điểm chính thức.
+ngưỡng GPU của đề chưa hiệu chuẩn. Bonus có hồ sơ9điểm đo thực và mục+1 cài đặt
+để TA đối chiếu log lịch sử; xem trang bonus. Chưa có điểm chính thức.
 
 ## Các checkpoint
 

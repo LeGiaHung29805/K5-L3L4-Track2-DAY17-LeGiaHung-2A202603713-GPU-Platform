@@ -1,6 +1,6 @@
 {
   "recorded_by": "Codex execution assistant",
-  "verified_at_utc": "2026-12-01T16:19:47.515714+00:00",
+  "verified_at_utc": "2026-12-01T16:49:49.732689+00:00",
   "s3_checks": [
     19,
     19
@@ -17,7 +17,7 @@
   "manifest_resources": 19,
   "manifest_wiring_static_audit": "PASS",
   "cost_includes_reserved_idle_and_spare_gpus": true,
-  "local_links_verified": 265,
+  "local_links_verified": 280,
   "model_test_accuracy": 0.3755,
   "model_is_advisory_only": true,
   "approved_milestone_published": "b68b263ec3c9db2dd0a5352516c0f0794584ee0a",

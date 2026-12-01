@@ -19,6 +19,8 @@ Các sự kiện ngoài repo chỉ được đánh dấu khi có kết quả ho�
 - [x] Đã viết phần tự đánh giá kỹ thuật trong báo cáo, có thành công, thử nghiệm không giúp ích và giới hạn kết luận.
 - [x] Đã soạn bản trình bày tham khảo khoảng hai phút và lời giải thích các con số trong [VIVA_GUIDE](VIVA_GUIDE.md).
 
+- [x] [Bonus local](bonus/README.md) có code, raw, phân tích, snapshot và audit;9điểm đo thực +1 mục cài đặt cần xét lịch sử.
+
 ## Trạng thái thực tế ngoài phần viết
 
 Các dòng dưới là xác nhận sự kiện hoặc quyết định bên ngoài repo, không phải ô

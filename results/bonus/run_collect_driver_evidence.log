@@ -1,0 +1,87 @@
+{
+  "collected_utc": "2026-12-01T16:39:00.174201+00:00",
+  "driver_current": "572.70",
+  "script_sha256": "c5f0cb2c8894f54cd1b9767d7d7414dcb332b194bd1905c179f0137049af8b2e",
+  "historical_successful_installs": [
+    {
+      "source_file": "C:/Windows/INF/setupapi.dev.20250418_202233.log",
+      "source_file_sha256": "5c5f9e707376033ddcd3c05eb0648fc6a25950f62fde08a26b2c9407e02aec76",
+      "section_sha256_utf8": "47c67fbf8668c7f7a83d6eb464b61a956c01f9df3063bea41253dbc0cbfea335",
+      "excerpt": [
+        {
+          "source_line": 40159,
+          "text": ">>>  [Device Install (DiInstallDevice) - [DEVICE_INSTANCE_REDACTED]]",
+          "redacted": true
+        },
+        {
+          "source_line": 40160,
+          "text": ">>>  Section start 2025/04/18 20:21:50.418",
+          "redacted": false
+        },
+        {
+          "source_line": 40161,
+          "text": "      cmd: C:\\WINDOWS\\system32\\RunDll32.EXE \"C:\\Program Files\\NVIDIA Corporation\\Installer2\\CoreTemp.{25BCE1AA-F0B1-480F-B4FC-C3ED36535130}\\NVPrxy64.DLL\",Proxy {3AD1F2BC-01F5-4433-9B9B-A479A44EF901} false",
+          "redacted": false
+        },
+        {
+          "source_line": 40164,
+          "text": "     sto: {Setup Import Driver Package: c:\\nvidia\\displaydriver\\572.70\\win11_win10-dch_64\\international\\display.driver\\nvaci.inf} 20:21:50.541",
+          "redacted": false
+        },
+        {
+          "source_line": 40165,
+          "text": "     inf:      Provider: NVIDIA",
+          "redacted": false
+        },
+        {
+          "source_line": 40167,
+          "text": "     inf:      Driver Version: 03/03/2025,32.0.15.7270",
+          "redacted": false
+        },
+        {
+          "source_line": 40597,
+          "text": "     sig:           Signer Name   = Microsoft Windows Hardware Compatibility Publisher",
+          "redacted": false
+        },
+        {
+          "source_line": 40626,
+          "text": "     idb:                     Registered driver package 'nvaci.inf_amd64_ae989a4c83be7ee1' with 'oem24.inf'.",
+          "redacted": false
+        },
+        {
+          "source_line": 40950,
+          "text": "     inf:                               {Configure Driver: NVIDIA GeForce RTX 3050 Ti Laptop GPU}",
+          "redacted": false
+        },
+        {
+          "source_line": 40955,
+          "text": "     inf:                               {Configure Driver: NVIDIA GeForce RTX 3050 Ti Laptop GPU}",
+          "redacted": false
+        },
+        {
+          "source_line": 40958,
+          "text": "     inf:                               {Configure Driver: NVIDIA GeForce RTX 3050 Ti Laptop GPU}",
+          "redacted": false
+        },
+        {
+          "source_line": 40983,
+          "text": "<<<  Section end 2025/04/18 20:22:33.697",
+          "redacted": false
+        },
+        {
+          "source_line": 40984,
+          "text": "<<<  [Exit status: SUCCESS]",
+          "redacted": false
+        }
+      ]
+    }
+  ],
+  "cached_inf": {
+    "path": "C:/Program Files/NVIDIA Corporation/Installer2/Display.Driver.{3F902313-DFD6-487D-BF2A-E31D7F02343A}/nvaci.inf",
+    "sha256": "882faf6c1265f7347b3bfb30b40f4b73f4346a1dbfb559c1f9489833a2bf43fc",
+    "DriverVer": "DriverVer   = 03/03/2025, 32.0.15.7270"
+  },
+  "scope": "Historical Windows SetupAPI record of NVIDIA installer success on this local GPU; no driver install performed today",
+  "limitations": "Log proves installation path, version, date and success, not the identity of the human who initiated it. TA determines whether historical evidence meets the self-install criterion.",
+  "privacy": "Only relevant lines retained, with original line numbers and source hashes; PCI instance and user-home identity redacted; full machine log not published"
+}

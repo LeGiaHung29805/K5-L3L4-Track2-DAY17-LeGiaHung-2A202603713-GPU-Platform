@@ -13,6 +13,8 @@ import subprocess
 import sys
 import time
 
+from submission.bonus.paths import result_path
+
 ROOT = Path(__file__).resolve().parents[2]
 SIZES = [64 * 1024, 1024**2, 4 * 1024**2, 16 * 1024**2]
 
@@ -62,7 +64,7 @@ def worker(args):
             print("rank", args.rank, "bytes", size, "allreduce median ms", statistics.median(samples) * 1000, flush=True)
         result = {"rank": args.rank, "world": args.world, "torch": torch.__version__,
                   "cpu_threads": torch.get_num_threads(), "backend": dist.get_backend(), "records": records}
-        path = ROOT / f"results/bonus/gloo_rank{args.rank}.json"
+        path = result_path(f"bonus/gloo_rank{args.rank}.json")
         assert not path.exists()
         path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     finally:
@@ -77,7 +79,7 @@ def main(args):
     started = time.perf_counter()
     try:
         for rank in range(args.world):
-            path = ROOT / f"results/bonus/gloo_rank{rank}.log"
+            path = result_path(f"bonus/gloo_rank{rank}.log")
             handle = path.open("w", encoding="utf-8")
             handles.append(handle)
             command = [sys.executable, "-X", "utf8", "-m", "submission.bonus.gloo_bench",
@@ -96,7 +98,7 @@ def main(args):
                 proc.wait(timeout=15)
         for handle in handles:
             handle.close()
-    ranks = [json.loads((ROOT / f"results/bonus/gloo_rank{rank}.json").read_text()) for rank in range(args.world)]
+    ranks = [json.loads((result_path(f"bonus/gloo_rank{rank}.json")).read_text()) for rank in range(args.world)]
     comparisons = []
     for index, size in enumerate(SIZES):
         rtts = ranks[0]["records"][index]["ping_pong_rtt_s"]
@@ -116,7 +118,7 @@ def main(args):
               "B_definition": "2 * payload_bytes / median independently measured rank0->rank1->rank0 RTT",
               "formula": "2*(N-1)/N*S/B; bandwidth-only ring model, no latency/reduction/startup term",
               "wall_including_spawn_s": time.perf_counter() - started, "comparisons": comparisons}
-    path = ROOT / "results/bonus/gloo.json"
+    path = result_path("bonus/gloo.json")
     assert not path.exists()
     path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2), flush=True)

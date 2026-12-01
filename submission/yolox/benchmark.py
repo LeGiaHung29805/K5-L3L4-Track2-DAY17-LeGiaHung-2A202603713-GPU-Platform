@@ -14,6 +14,8 @@ import sys
 import time
 from datetime import datetime, timezone
 
+from submission.bonus.paths import result_path
+
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "data/yolox/YOLOX"
 sys.path.insert(0, str(SOURCE))
@@ -181,7 +183,7 @@ def pytorch(args):
         print(name, json.dumps({k: record[k] for k in ["images_per_s", "median_ms", "comparison"]}), flush=True)
         del current, output
         torch.cuda.empty_cache()
-    output_path = ROOT / "results/yolox/benchmark_pytorch.json"
+    output_path = result_path("yolox/benchmark_pytorch.json")
     assert not output_path.exists(), "Refusing to overwrite raw results"
     output_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
@@ -206,7 +208,7 @@ def onnx_run(args):
     options.intra_op_num_threads = 1
     options.inter_op_num_threads = 1
     options.enable_profiling = True
-    options.profile_file_prefix = str(ROOT / "results/yolox/ort_profile")
+    options.profile_file_prefix = str(result_path("yolox/ort_profile"))
     # Importing torch first loads CUDA 12 / cuDNN 9 DLLs (official ORT recommendation).
     session = ort.InferenceSession(str(path), sess_options=options, providers=[
         ("CUDAExecutionProvider", {"gpu_mem_limit": str(1024**3), "cudnn_conv_algo_search": "HEURISTIC", "use_tf32": "0"}),
@@ -261,7 +263,7 @@ def onnx_run(args):
               "images_per_s": 1000 / medians["total_ms"],
               "end_to_end_p95_ms": float(np.percentile([r["total_ms"] for r in rows], 95)),
               "profiling_enabled_during_timing": False}
-    out = ROOT / "results/yolox/benchmark_onnx.json"
+    out = result_path("yolox/benchmark_onnx.json")
     assert not out.exists(), "Refusing to overwrite raw results"
     out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: result[k] for k in ["providers", "profile_provider_events", "comparison", "median_ms", "images_per_s"]}), flush=True)

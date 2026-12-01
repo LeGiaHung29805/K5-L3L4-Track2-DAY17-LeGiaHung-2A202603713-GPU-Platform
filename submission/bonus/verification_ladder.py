@@ -1,6 +1,7 @@
 """Verify the installed local NVIDIA stack without asserting driver installation."""
 from __future__ import annotations
 
+import argparse
 import ctypes
 from datetime import datetime, timezone
 import hashlib
@@ -11,10 +12,12 @@ import subprocess
 import sys
 import time
 
+from submission.bonus.paths import result_path
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
+def main(tag=""):
     import torch
     import torch.nn.functional as F
 
@@ -62,15 +65,17 @@ def main():
                          "backward_finite": True, "optimizer_updates_weight": True,
                          "training_loss_decreases": True},
               "matmul_abs_max": matmul_error, "convolution_abs_max": conv_error, "losses": losses,
-              "installation_evidence": {"driver": "pre-existing 572.70; not installed during this lab; no installer receipt",
-                                        "cuda": "CUDA12.6 runtime/cuDNN9 DLLs bundled with locally installed PyTorch wheel; not a standalone toolkit install",
-                                        "pytorch": "Local CUDA wheel installed for CP1/CP2; see requirements-local.lock.txt and S1 run logs"},
+              "installation_evidence": {"driver": "Historical successful NVIDIA installer record: results/bonus/driver_install_evidence.json; installation predates lab",
+                                        "cuda": "CUDA12.6 runtime/cuDNN9 DLLs installed with PyTorch wheel; not a standalone toolkit install",
+                                        "pytorch": "Pinned local wheel reinstalled without dependency/version changes; see results/bonus/install_pytorch_cuda.log"},
               "full_self_install_bonus_claimed": False}
-    path = ROOT / "results/bonus/verification_ladder.json"
+    path = result_path("bonus/verification_ladder" + ("_" + tag if tag else "") + ".json")
     assert not path.exists()
     path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2), flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tag", default="", choices=["", "after_install"])
+    main(parser.parse_args().tag)

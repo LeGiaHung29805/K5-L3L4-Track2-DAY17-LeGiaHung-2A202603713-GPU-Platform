@@ -1,0 +1,99 @@
+{
+  "created_utc": "2026-12-01T16:35:28.532644+00:00",
+  "python": "3.14.10 free-threading build (main, Nov 24 2026, 17:00:37) [MSC v.1944 64 bit (AMD64)]",
+  "executable_sha256": "092434a87fb0b1f5417f22bbf0d17137e68a797a3c7e3b2277a6421c92d14bd3",
+  "gil_enabled_after_import_and_benchmark": true,
+  "Py_GIL_DISABLED": 1,
+  "tasks": 12,
+  "steps_per_task": 800000,
+  "repeats": 3,
+  "workload_sha256": "40ef657fe7d3d72665420e188ec72d205f9ca843404f8133bcaf74e4485f6003",
+  "result_sha256": "e62c79bc4abe0eb64de4fbb32115d73046cdccc9ff15bdeb60c725749397d798",
+  "includes_thread_pool_start_and_shutdown": true,
+  "samples": [
+    {
+      "repetition": 0,
+      "threads": 0,
+      "wall_s": 1.9589077999989968,
+      "correct": true
+    },
+    {
+      "repetition": 0,
+      "threads": 1,
+      "wall_s": 1.780205000017304,
+      "correct": true
+    },
+    {
+      "repetition": 0,
+      "threads": 2,
+      "wall_s": 1.8458625000203028,
+      "correct": true
+    },
+    {
+      "repetition": 0,
+      "threads": 4,
+      "wall_s": 1.8093757000169717,
+      "correct": true
+    },
+    {
+      "repetition": 1,
+      "threads": 1,
+      "wall_s": 1.8139004999829922,
+      "correct": true
+    },
+    {
+      "repetition": 1,
+      "threads": 2,
+      "wall_s": 1.7912595999951009,
+      "correct": true
+    },
+    {
+      "repetition": 1,
+      "threads": 4,
+      "wall_s": 1.8015524999937043,
+      "correct": true
+    },
+    {
+      "repetition": 1,
+      "threads": 0,
+      "wall_s": 1.6673446999920998,
+      "correct": true
+    },
+    {
+      "repetition": 2,
+      "threads": 2,
+      "wall_s": 1.7804928999976255,
+      "correct": true
+    },
+    {
+      "repetition": 2,
+      "threads": 4,
+      "wall_s": 1.7933553000038955,
+      "correct": true
+    },
+    {
+      "repetition": 2,
+      "threads": 0,
+      "wall_s": 1.6759320000128355,
+      "correct": true
+    },
+    {
+      "repetition": 2,
+      "threads": 1,
+      "wall_s": 1.8154825999808963,
+      "correct": true
+    }
+  ],
+  "median_s": {
+    "0": 1.6759320000128355,
+    "1": 1.8139004999829922,
+    "2": 1.7912595999951009,
+    "4": 1.8015524999937043
+  },
+  "speedup_vs_same_interpreter_sequential": {
+    "0": 1.0,
+    "1": 0.9239382204418322,
+    "2": 0.9356164790505068,
+    "4": 0.9302709746281012
+  }
+}

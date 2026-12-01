@@ -1,0 +1,11 @@
+{
+  "created_utc": "2026-12-01T16:46:31.187153+00:00",
+  "pytorch_best_tag": "batch8",
+  "pytorch_best_images_s": 147.41897024085483,
+  "pytorch_speedup": 2.172292237178305,
+  "onnx_images_s": 92.53261763386786,
+  "free_threaded_4_vs_gil_4": 3.2603413965845793,
+  "technical_evidence_points": 9,
+  "additional_historical_driver_point": "TA verification required",
+  "official_bonus_score": null
+}

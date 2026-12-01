@@ -1,0 +1,39 @@
+{
+  "created_utc": "2026-12-01T16:49:48.603693+00:00",
+  "status": "PASS",
+  "script_sha256": "b07d37dc76bb8fd6b12d8954f2e3dc7c7f50084033a6afba90f1b51885cb4fcf",
+  "code_provenance": {
+    "pytorch": [
+      "submission/yolox/code_snapshots/benchmark_initial.py"
+    ],
+    "onnx": [
+      "submission/yolox/code_snapshots/benchmark_onnx_measured.py"
+    ],
+    "gloo": [
+      "submission/bonus/code_snapshots/gloo_measured.py"
+    ],
+    "free_threading": [
+      "submission/bonus/code_snapshots/free_threading_measured.py"
+    ],
+    "ladder": [
+      "submission/bonus/code_snapshots/verification_ladder_initial.py"
+    ],
+    "ladder_after_install": [
+      "submission/bonus/verification_ladder.py"
+    ],
+    "driver": [
+      "submission/bonus/code_snapshots/collect_driver_measured.py"
+    ]
+  },
+  "frozen_files": 15,
+  "protected_core_json_unchanged": 30,
+  "core_code_unchanged_since": "b94893d",
+  "predictions_unchanged_since": "ef7f6d2",
+  "real_cuda_ort_nodes": 213,
+  "gloo_world_size": 2,
+  "gil_states_verified": true,
+  "final_code_reproduction_smoke_pass": true,
+  "technical_evidence_points": 9,
+  "historical_driver_self_install_acceptance": "unverified; TA decision",
+  "official_bonus_score": null
+}

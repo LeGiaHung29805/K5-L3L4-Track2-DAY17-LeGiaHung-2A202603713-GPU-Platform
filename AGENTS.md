@@ -73,3 +73,17 @@ predictions, raw JSON, or history merely to remove author/provenance references.
 For full marks, review both scripted evidence and the TA criteria, including the
 two-minute oral explanation. Public grade is only an estimate; GPU thresholds
 are currently marked uncalibrated. Do not promise an official score.
+
+## Bonus execution scope
+
+The user explicitly authorized executing the rubric bonus locally and pushing the
+related code/results to the same personal public origin. They then requested
+collecting historical driver installation evidence from the local machine.
+YOLOX, ONNX CUDA, Gloo, Python 3.14t and a verification ladder were executed.
+Keep their raw results immutable; reproduce into LAB_BONUS_RESULTS under data/.
+The NVIDIA572.70 historical SetupAPI install succeeded on2025-04-18. Publish only
+the narrow redacted excerpt and hashes, never the full Windows device log.
+This proves historical installation, not who initiated it; do not claim a new
+driver installation or guaranteed +1 self-install acceptance. The project CUDA
+PyTorch wheel was reinstalled with no dependency/version changes and verified.
+All core measurements, predictions, FROZEN and grading infrastructure stay intact.

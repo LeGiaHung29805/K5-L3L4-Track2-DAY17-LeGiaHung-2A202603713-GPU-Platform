@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-12-01T16:41:18.788320+00:00",
+  "command": [
+    "E:\\Lab_VinUni\\Track2_Day17\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "install",
+    "--force-reinstall",
+    "--no-deps",
+    "--no-index",
+    ".venv/wheelhouse/torch-2.14.1+cu126-cp312-cp312-win_amd64.whl"
+  ],
+  "wheel_bytes": 2602768778,
+  "wheel_sha256": "97e3bc87ea74367518b740d912a7f5259c25a3c8115bf5916abee1d53ff115a4",
+  "pip_log": "results/bonus/install_pytorch_cuda.log",
+  "driver_history": "results/bonus/driver_install_evidence.json",
+  "scope": "PyTorch CUDA12.6/cuDNN9 wheel reinstalled in project virtual environment; system driver retained; standalone CUDA toolkit not installed",
+  "packages_after": {
+    "torch": "2.14.1+cu126",
+    "torchvision": "0.29.1+cu126",
+    "numpy": "2.5.5",
+    "onnx": "1.18.0",
+    "onnxruntime-gpu": "1.22.0",
+    "uv": "0.13.10"
+  }
+}

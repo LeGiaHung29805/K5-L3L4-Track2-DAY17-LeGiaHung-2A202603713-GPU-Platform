@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-12-01T16:35:45.105674+00:00",
+  "commands": [
+    [
+      "E:\\Lab_VinUni\\Track2_Day17\\data\\python\\cpython-3.14.10+freethreaded-windows-x86_64-none\\python.exe",
+      "-X",
+      "utf8",
+      "-X",
+      "gil=1",
+      "-m",
+      "submission.bonus.free_threading",
+      "--gil",
+      "1",
+      "--tasks",
+      "12",
+      "--repeats",
+      "3"
+    ],
+    [
+      "E:\\Lab_VinUni\\Track2_Day17\\data\\python\\cpython-3.14.10+freethreaded-windows-x86_64-none\\python.exe",
+      "-X",
+      "utf8",
+      "-X",
+      "gil=0",
+      "-m",
+      "submission.bonus.free_threading",
+      "--gil",
+      "0",
+      "--tasks",
+      "12",
+      "--repeats",
+      "3"
+    ]
+  ],
+  "script_sha256": "071b9e167844de13b96ea2974d1d5dc0baaa78935c71d098ccadc8319c926a35",
+  "cpu_logical": 12,
+  "same_workload_results": true,
+  "same_interpreter_binary": true,
+  "free_vs_gil_enabled_speedup_by_threads": {
+    "0": 1.02886829351556,
+    "1": 1.1008175383974552,
+    "2": 1.9825474776580716,
+    "4": 3.2603413965845793
+  }
+}

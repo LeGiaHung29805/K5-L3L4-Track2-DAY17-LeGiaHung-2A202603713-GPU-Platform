@@ -37,3 +37,17 @@ CP5 thiết kế VisionLab 100 cho 100 camera, mỗi camera 5 FPS. API được 
 Kiểm tra trước vấn đáp: chọn ba con số, mở raw nguồn, tính lại và nêu tác động
 khi batch, hardware, số camera hoặc cold start thay đổi. Kết quả vấn đáp được
 ghi nhận sau buổi đánh giá thực tế.
+# Câu hỏi bổ sung cho bonus local
+
+Nguồn: [hồ sơ bonus](bonus/README.md), [YOLOX](yolox/RESULTS.md),
+[Gloo/3.14t/ladder](bonus/RESULTS.md).
+
+| Câu hỏi | Trả lời và số đối chiếu |
+|---|---|
+| Batch8 tăng2,172× thì latency có giảm không? | Throughput147,42ảnh/s so67,86ảnh/s; thời gian/batch tăng14,736→54,267ms. Chọn batch theo yêu cầu chờ, không chỉ ảnh/s. |
+| Vì sao FP16 không được chọn? | Batch1 FP16 chỉ55,13ảnh/s; raw box nền lệch, detection vẫn qua guard. Chưa đo kernel/occupancy để khẳng định nguyên nhân; giữ kết quả chậm. |
+| ONNX thật sự chạy GPU không? |213node-event CUDA trong profile,0compute-event CPU ở lần kiểm; không chỉ kiểm provider name. Session.run6,575ms gồm copy, khác forward-only. |
+| Một ảnh đúng có chứng minh giữ chất lượng detector không? | Chỉ chứng minh5detection ảnh mẫu khớp, minIoU≈0,999999 cho ONNX; chưa có COCOmAP. |
+| B trong ring lấy ở đâu? | Ping-pong độc lập:2S/medianRTT. Với16MiB,N=2: dự báo13,625ms, đo19,163ms; mô hình thiếu latency/reduction và tranh chấp CPU/RAM. |
+| 3,260× và2,948× khác gì? |3,260× so4threads GILbật/GILtắt;2,948× so tuần tự/4threads trong cùng GILtắt. Khác mẫu số; cùng executable/W1 và kết quả hash. |
+| Có cài driver hôm nay không? | Driver572.70 có log NVIDIAInstaller thành công18/04/2025. Hôm nay cài lại wheelCUDA/PyTorch và kiểm ladder; log cũ không chứng minh ai khởi tạo cài đặt. |

@@ -1,0 +1,49 @@
+RUN ['E:\\Lab_VinUni\\Track2_Day17\\data\\python\\cpython-3.14.10+freethreaded-windows-x86_64-none\\python.exe', '-X', 'utf8', '-X', 'gil=1', '-m', 'submission.bonus.free_threading', '--gil', '1', '--tasks', '12', '--repeats', '3']
+{"python": "3.14.10 free-threading build (main, Nov 24 2026, 17:00:37) [MSC v.1944 64 bit (AMD64)]", "gil_enabled_after_import_and_benchmark": true, "median_s": {"0": 1.6759320000128355, "1": 1.8139004999829922, "2": 1.7912595999951009, "4": 1.8015524999937043}, "speedup_vs_same_interpreter_sequential": {"0": 1.0, "1": 0.9239382204418322, "2": 0.9356164790505068, "4": 0.9302709746281012}}
+RUN ['E:\\Lab_VinUni\\Track2_Day17\\data\\python\\cpython-3.14.10+freethreaded-windows-x86_64-none\\python.exe', '-X', 'utf8', '-X', 'gil=0', '-m', 'submission.bonus.free_threading', '--gil', '0', '--tasks', '12', '--repeats', '3']
+{"python": "3.14.10 free-threading build (main, Nov 24 2026, 17:00:37) [MSC v.1944 64 bit (AMD64)]", "gil_enabled_after_import_and_benchmark": false, "median_s": {"0": 1.6289081999857444, "1": 1.6477757999964524, "2": 0.9035141000058502, "4": 0.5525655999954324}, "speedup_vs_same_interpreter_sequential": {"0": 1.0, "1": 0.9885496558386471, "2": 1.80285863826054, "4": 2.947900122626543}}
+{
+  "created_utc": "2026-12-01T16:35:45.105674+00:00",
+  "commands": [
+    [
+      "E:\\Lab_VinUni\\Track2_Day17\\data\\python\\cpython-3.14.10+freethreaded-windows-x86_64-none\\python.exe",
+      "-X",
+      "utf8",
+      "-X",
+      "gil=1",
+      "-m",
+      "submission.bonus.free_threading",
+      "--gil",
+      "1",
+      "--tasks",
+      "12",
+      "--repeats",
+      "3"
+    ],
+    [
+      "E:\\Lab_VinUni\\Track2_Day17\\data\\python\\cpython-3.14.10+freethreaded-windows-x86_64-none\\python.exe",
+      "-X",
+      "utf8",
+      "-X",
+      "gil=0",
+      "-m",
+      "submission.bonus.free_threading",
+      "--gil",
+      "0",
+      "--tasks",
+      "12",
+      "--repeats",
+      "3"
+    ]
+  ],
+  "script_sha256": "071b9e167844de13b96ea2974d1d5dc0baaa78935c71d098ccadc8319c926a35",
+  "cpu_logical": 12,
+  "same_workload_results": true,
+  "same_interpreter_binary": true,
+  "free_vs_gil_enabled_speedup_by_threads": {
+    "0": 1.02886829351556,
+    "1": 1.1008175383974552,
+    "2": 1.9825474776580716,
+    "4": 3.2603413965845793
+  }
+}

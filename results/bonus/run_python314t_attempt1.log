@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "E:\Lab_VinUni\Track2_Day17\submission\bonus\free_threading.py", line 91, in <module>
+    (main if options.gil is None else child)(options)
+  File "E:\Lab_VinUni\Track2_Day17\submission\bonus\free_threading.py", line 62, in main
+    assert len(binaries) == 1, binaries
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: [WindowsPath('E:/Lab_VinUni/Track2_Day17/data/python/cpython-3.14+freethreaded-windows-x86_64-none/python.exe'), WindowsPath('E:/Lab_VinUni/Track2_Day17/data/python/cpython-3.14.10+freethreaded-windows-x86_64-none/python.exe')]

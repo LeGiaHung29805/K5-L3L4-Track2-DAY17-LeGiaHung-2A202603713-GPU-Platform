@@ -1,0 +1,5 @@
+[W1201 23:34:29.000000000 socket.cpp:764] [c10d] The client socket has failed to connect to [::ffff:127.0.0.1]:33332 (system error: 10049 - The requested address is not valid in its context.).
+rank 0 bytes 65536 allreduce median ms 0.40290001197718084
+rank 0 bytes 1048576 allreduce median ms 1.0206000006292015
+rank 0 bytes 4194304 allreduce median ms 6.003699993016198
+rank 0 bytes 16777216 allreduce median ms 19.047900015721098

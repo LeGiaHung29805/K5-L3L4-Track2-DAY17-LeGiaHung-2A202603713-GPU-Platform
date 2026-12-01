@@ -14,6 +14,8 @@ import sys
 import sysconfig
 import time
 
+from submission.bonus.paths import result_path
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -51,7 +53,7 @@ def child(args):
               "includes_thread_pool_start_and_shutdown": True,
               "samples": rows, "median_s": medians,
               "speedup_vs_same_interpreter_sequential": {n: medians["0"] / v for n, v in medians.items()}}
-    output = ROOT / f"results/bonus/python314t_gil{args.gil}.json"
+    output = result_path(f"bonus/python314t_gil{args.gil}.json")
     assert not output.exists()
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: result[k] for k in ["python", "gil_enabled_after_import_and_benchmark", "median_s", "speedup_vs_same_interpreter_sequential"]}), flush=True)
@@ -69,7 +71,7 @@ def main(args):
         commands.append(command)
         print("RUN", command, flush=True)
         subprocess.run(command, cwd=ROOT, check=True, timeout=240)
-    on, off = [json.loads((ROOT / f"results/bonus/python314t_gil{g}.json").read_text()) for g in (1, 0)]
+    on, off = [json.loads((result_path(f"bonus/python314t_gil{g}.json")).read_text()) for g in (1, 0)]
     assert on["result_sha256"] == off["result_sha256"]
     assert on["executable_sha256"] == off["executable_sha256"]
     result = {"created_utc": datetime.now(timezone.utc).isoformat(), "commands": commands,
@@ -77,7 +79,7 @@ def main(args):
               "cpu_logical": os.cpu_count(), "same_workload_results": True,
               "same_interpreter_binary": True,
               "free_vs_gil_enabled_speedup_by_threads": {n: on["median_s"][n] / off["median_s"][n] for n in on["median_s"]}}
-    path = ROOT / "results/bonus/python314t_comparison.json"
+    path = result_path("bonus/python314t_comparison.json")
     assert not path.exists()
     path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2), flush=True)

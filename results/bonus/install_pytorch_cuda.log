@@ -1,0 +1,7 @@
+Processing e:\lab_vinuni\track2_day17\.venv\wheelhouse\torch-2.14.1+cu126-cp312-cp312-win_amd64.whl
+Installing collected packages: torch
+  Attempting uninstall: torch
+    Found existing installation: torch 2.14.1+cu126
+    Uninstalling torch-2.14.1+cu126:
+      Successfully uninstalled torch-2.14.1+cu126
+Successfully installed torch-2.14.1+cu126

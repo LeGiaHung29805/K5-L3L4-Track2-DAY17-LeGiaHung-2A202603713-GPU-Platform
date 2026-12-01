@@ -24,6 +24,7 @@ là tra cứu khái niệm hoặc chỉnh chính tả.
 | Code và phép chạy S2 | Mã sửa trong phạm vi cho phép; spawn/matrix/scaling/shard/replay được thực thi bằng công cụ, giữ benchmark và policy CPU tham chiếu |
 | Ứng dụng CP5 | Prototype HTTP hai tầng được viết và chạy bằng Codex, dùng checkpoint S1; có benchmark CUDA/HTTP thật |
 | Phân tích, thiết kế và báo cáo | Nội dung biên soạn bằng Codex từ raw JSON và giả định đã đánh dấu; không phải phần tự viết độc lập |
+| Bonus local | Wrapper YOLOX/ONNX, Gloo,3.14t, phép chạy và phân tích được thực hiện bằng Codex; raw sinh bởi chương trình trên máy local. Driver dùng log cài đặt lịch sử18/04/2025, không ghi đã tự cài mới trong buổi lab |
 | Công bố GitHub | Thực hiện sau xác nhận công bố MSSV/email; có biên nhận và đối chiếu Git tree |
 
 ## Bằng chứng và kiểm tra
@@ -32,7 +33,7 @@ Nguồn chính: [S1 export](../results/s1.json), [S2 export](../results/s2.json)
 [API benchmark](../results/s3/app_benchmark.json) và
 [stream benchmark](../results/s3/app_stream_benchmark.json). Không dùng fixture
 thay cho GPU thật. Giá trị, thời gian và dấu vết nguồn trong raw kết quả được giữ
-nguyên. Lượt fused SGD có NaN được lưu nguyên và loại khỏi phương án chọn.
+nguyên. Bonus có [bộ bằng chứng riêng](bonus/README.md), giữ cả lỗi ONNX ban đầu và snapshot theo hash. Lượt fused SGD có NaN được lưu nguyên và loại khỏi phương án chọn.
 
 Các kiểm tra tự động đối chiếu hash FROZEN, snapshot code theo tag, finite,
 agreement, loss guard, timing và nguồn export. Kiểm tra tự động không đồng nghĩa

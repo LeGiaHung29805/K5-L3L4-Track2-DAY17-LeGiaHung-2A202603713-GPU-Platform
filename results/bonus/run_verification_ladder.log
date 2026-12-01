@@ -1,0 +1,40 @@
+{
+  "created_utc": "2026-12-01T16:36:37.587678+00:00",
+  "script_sha256": "2023862aec4ab3538864e1d30c9a145b850f08c7a0906ecbdf3a2ae2253fc24b",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "driver_query": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 572.70, 4096 MiB",
+  "cuDriverGetVersion": 12080,
+  "torch": "2.14.1+cu126",
+  "torch_cuda_runtime": "12.6",
+  "cudnn": 91002,
+  "compute_capability": [
+    8,
+    6
+  ],
+  "nvcc_on_path": null,
+  "checks": {
+    "nvidia_smi": true,
+    "driver_api_cuInit": true,
+    "pytorch_cuda": true,
+    "matmul_cpu_gpu": true,
+    "convolution_cpu_gpu": true,
+    "backward_finite": true,
+    "optimizer_updates_weight": true,
+    "training_loss_decreases": true
+  },
+  "matmul_abs_max": 1.71661376953125e-05,
+  "convolution_abs_max": 5.7220458984375e-06,
+  "losses": [
+    0.3813914954662323,
+    0.36441877484321594,
+    0.34836214780807495,
+    0.33316466212272644,
+    0.31877338886260986
+  ],
+  "installation_evidence": {
+    "driver": "pre-existing 572.70; not installed during this lab; no installer receipt",
+    "cuda": "CUDA12.6 runtime/cuDNN9 DLLs bundled with locally installed PyTorch wheel; not a standalone toolkit install",
+    "pytorch": "Local CUDA wheel installed for CP1/CP2; see requirements-local.lock.txt and S1 run logs"
+  },
+  "full_self_install_bonus_claimed": false
+}
