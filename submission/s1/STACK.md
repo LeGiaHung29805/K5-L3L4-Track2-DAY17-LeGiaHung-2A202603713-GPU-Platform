@@ -1,6 +1,6 @@
 # Stack môi trường S1 · GPU local
 
-Thông tin được đối chiếu từ `results/env.json` của lần chạy local hiện tại. Codex hỗ trợ thiết lập, sửa pipeline, thực thi và kiểm tra; số đo do benchmark gốc sinh ra. Học viên cần tự kiểm chứng và giải thích trong vấn đáp, đồng thời khai công cụ và mục đích sử dụng trong báo cáo cá nhân.
+Thông tin được đối chiếu từ `results/env.json` của lần chạy GPU local. Số đo do CLI và benchmark gốc sinh ra. Xem [nguồn và công cụ](../SOURCE_AND_TOOL_STATEMENT.md) cho phạm vi hỗ trợ và yêu cầu tác giả.
 
 | Tầng | Phiên bản / thiết bị thực tế |
 |---|---|

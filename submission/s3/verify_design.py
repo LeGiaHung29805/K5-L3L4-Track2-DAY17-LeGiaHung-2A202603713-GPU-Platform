@@ -134,14 +134,18 @@ def main():
     assert rules[0]["verbs"] == ["patch"] and set(rules[0]["resourceNames"]) == {"visionlab-api", "visionlab-gpu"}
 
     links = 0
+    disclosure_path = "submission/SOURCE_AND_TOOL_STATEMENT.md"
+    disclosure = (ROOT / disclosure_path).read_text(encoding="utf-8")
+    assert "Codex" in disclosure and "Công cụ" in disclosure
     for relative in ("submission/s3/DESIGN.md", "submission/s3/RUBRIC_REVIEW.md", "report/individual/2A202603713_LeGiaHung.md",
                      "README.md", "submission/README.md", "submission/SUBMISSION_CHECKLIST.md", "submission/VIVA_GUIDE.md",
-                     "submission/SOURCE_AND_TOOL_STATEMENT.md", "report/individual/README.md"):
+                     disclosure_path, "report/individual/README.md", "submission/s1/STACK.md", "submission/s1/OPTIMISE.md",
+                     "submission/s2/FINDINGS.md"):
         path = ROOT / relative
         text = path.read_text(encoding="utf-8")
         assert "@@" not in text
-        if relative != "README.md":
-            assert "Codex" in text
+        if relative != disclosure_path:
+            assert "SOURCE_AND_TOOL_STATEMENT.md" in text, relative
         for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text):
             if "://" not in target and not target.startswith("#"):
                 local_path = unquote(urlsplit(target).path)

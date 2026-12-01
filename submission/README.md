@@ -3,7 +3,7 @@
 **LeGiaHung · MSSV 2A202603713 · lớp L3A · Day17: 01/12/2026.**
 
 [Báo cáo cá nhân](../report/individual/2A202603713_LeGiaHung.md) là điểm bắt đầu đọc bài.
-Repo cá nhân độc lập, không phải fork. Bản CP1–CP5 đã được học viên duyệt công bố
+Repo cá nhân độc lập, không phải fork. Mốc CP1–CP5 đã công bố
 tại [b68b263](https://github.com/LeGiaHung29805/K5-L3L4-Track2-DAY17-LeGiaHung-2A202603713-GPU-Platform/commit/b68b263ec3c9db2dd0a5352516c0f0794584ee0a).
 Các commit sau mốc đó bổ sung hồ sơ bàn giao; giữ nguyên số đo và dự đoán ban đầu.
 
@@ -39,11 +39,10 @@ Không chạy lại benchmark bằng tag cũ khi chưa giữ bản đo trước 
 
 ## Kết luận và trạng thái hồ sơ
 
-Các phân tích, thiết kế, báo cáo và dự đoán ban đầu có ghi rõ Codex hỗ trợ theo yêu cầu.
-[RULES](../RULES.md) yêu cầu học viên tự viết và giải thích; học viên cần tự xử lý yêu cầu
-tác giả và vấn đáp. 33 điểm TA, seed ẩn và ngưỡng GPU chính thức chưa được xác nhận.
+[Nguồn và công cụ sử dụng](SOURCE_AND_TOOL_STATEMENT.md) được khai đầy đủ.
+Yêu cầu tác giả và vấn đáp áp dụng theo [RULES](../RULES.md). 33 điểm TA, seed ẩn và ngưỡng GPU chính thức chưa được xác nhận.
 Model 37,55% accuracy chỉ là demo học tập, không dùng tự động chấm điểm. Chưa deploy
 cluster hoặc xác nhận SLO trên WAN; các giới hạn đều được nêu trong DESIGN.
 
-**Bước cuối:** học viên tự nộp link repo trên LMS trước 23:59 GMT+7 ngày 01/12/2026
+**Bước cuối:** nộp link repo trên LMS trước 23:59 GMT+7 ngày 01/12/2026
 (theo ngày học đã xác nhận và quy định lab sáng, trừ thông báo khác của coach).

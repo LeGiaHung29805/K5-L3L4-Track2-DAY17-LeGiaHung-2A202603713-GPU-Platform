@@ -41,6 +41,11 @@ For any later Kaggle session follow docs/setup.md: clone the assignment repo,
 rename origin to upstream, then add the independent personal repo as origin.
 The public publication receipt is results/publication.json. Keep the historical
 CP1-CP5 measurements intact when updating submission documentation.
+The latest style request is neutral technical narration rather than third-person
+assistant/student narration. Centralize accurate tool provenance in
+submission/SOURCE_AND_TOOL_STATEMENT.md, with links from the reports and the tool
+named in the individual report. Keep actual attribution; never rewrite original
+predictions, raw JSON, or history merely to remove author/provenance references.
 
 - Read RULES.md, RUBRIC.md and CHECKPOINTS.md before assignment work.
 - Default to coaching: explain the next small step, its rubric criteria and the

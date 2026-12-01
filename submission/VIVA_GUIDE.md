@@ -1,8 +1,8 @@
 # Chuẩn bị vấn đáp hai phút
 
-Tài liệu gợi ý do Codex soạn từ các bằng chứng, không phải lời tự nhận của học viên.
-Hãy mở raw file, tự tính lại và giải thích bằng lời của mình. Thuộc một đáp án không
-thay thế việc hiểu điều kiện đo hoặc yêu cầu tác giả trong RULES.
+Nội dung trình bày dựa trên raw kết quả và các giả định đã công bố.
+[Nguồn và công cụ sử dụng](SOURCE_AND_TOOL_STATEMENT.md) được khai riêng.
+Các kết luận cần gắn với điều kiện đo, đơn vị và giới hạn bằng chứng.
 
 ## Bản trình bày tham khảo khoảng hai phút
 
@@ -34,6 +34,6 @@ CP5 thiết kế VisionLab 100 cho 100 camera, mỗi camera 5 FPS. API được 
 | GPU memory allocated70MiB có cho phép chia hàng chục model? | [API benchmark](../results/s3/app_benchmark.json), [DESIGN §5](s3/DESIGN.md) | Không gồm toàn bộ context/driver/khác process. Chưa đo sharing; dùng GPU nguyên, MIG trên máy báo N/A |
 | Mất node hoặc metrics adapter thì sao? | [Failure modes](s3/design.yaml), [controls](s3/manifests/30-controls.yaml) | Remove endpoint, thay trên spare, chỉ retry frame mới; CronJob nâng HPA floor trước peak. Các đường lỗi cluster chưa fault-inject |
 
-Trước khi nộp: tự chọn ba con số bất kỳ, mở nguồn, tính lại bằng máy tính và giải
-thích điều gì thay đổi nếu batch, hardware, số camera hoặc cold start khác đi.
-Nếu chưa giải thích được, cần học lại phần đó; không đánh dấu vấn đáp là đã hoàn tất.
+Kiểm tra trước vấn đáp: chọn ba con số, mở raw nguồn, tính lại và nêu tác động
+khi batch, hardware, số camera hoặc cold start thay đổi. Kết quả vấn đáp được
+ghi nhận sau buổi đánh giá thực tế.

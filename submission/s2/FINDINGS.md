@@ -1,12 +1,12 @@
 # S2 · FINDINGS — CP3 và CP4
 
-**Nguồn tác giả:** Codex soạn tài liệu và dự đoán ban đầu theo yêu cầu trực tiếp của học viên, từ phép đo trên máy local của LeGiaHung. Đây là nội dung AI hỗ trợ, cần học viên kiểm chứng và giải thích; `RULES.md` yêu cầu dự đoán/phân tích của học viên. Tài liệu này không xác nhận điều kiện tác giả hoặc điểm TA. Phần CP4 được bổ sung sau khi chạy shard và các mô phỏng, giữ nguyên toàn bộ dự đoán CP3 ban đầu.
+> Phạm vi: CP3 và CP4. Dự đoán ban đầu, code, raw kết quả và execution log được giữ theo từng mốc. [Nguồn và công cụ](../SOURCE_AND_TOOL_STATEMENT.md) được khai riêng.
 
 ## 1. Điều kiện và lịch sử
 
 Python 3.12.10 trên Windows, 12 logical CPU; matrix dùng **4 worker**. CP3 là thí nghiệm CPU/IO, không dùng GPU để làm W1/W2/W3 dù fingerprint vẫn ghi GPU hiện có trên máy.
 
-[Dự đoán gốc](predictions.yaml) có đủ chín số và lý do, được commit tại **ef7f6d2 trước lần matrix đầu tiên**. Đây là dự đoán do Codex đề xuất, được đánh dấu ngay trong file trước khi đo; không thay thành lời tự nhận của học viên. Hash và thời điểm được đối chiếu trong [RUN_LOG.jsonl](RUN_LOG.jsonl). Không sửa dự đoán sau khi đã thấy kết quả.
+[Dự đoán gốc](predictions.yaml) có đủ chín số và lý do, được commit tại **ef7f6d2 trước lần matrix đầu tiên**. Nguồn dự đoán được ghi trong file và [bản khai báo](../SOURCE_AND_TOOL_STATEMENT.md) ngay từ trước phép đo. Hash và thời điểm được đối chiếu trong [RUN_LOG.jsonl](RUN_LOG.jsonl). Không sửa dự đoán sau khi đã thấy kết quả.
 
 - Starter: [matrix 8/12 ô](../../results/s2/before_fix/matrix.json), ba ô processes lỗi pickle lambda và W3 async chưa cài đặt. [Demo spawn ban đầu](../../results/s2/before_fix/run_spawn.log) tạo pool khi module được import lại, dẫn đến lỗi khởi động process.
 - Sửa code tại [executors.py](../../lab/s2/executors.py), [demo_spawn.py](../../lab/s2/demo_spawn.py), commit **af795dc** trước khi đo bản sửa. Giữ nguyên start method `spawn`.
@@ -187,4 +187,4 @@ Chưa chạy `--live`, chưa đo tác động mất worker, network failure ho�
 - [Python asyncio tasks](https://docs.python.org/3.12/library/asyncio-task.html): gather/cancellation.
 - [Python asyncio Semaphore](https://docs.python.org/3.12/library/asyncio-sync.html): giới hạn số coroutine trong vùng làm việc.
 - [Python hashlib](https://docs.python.org/3.12/library/hashlib.html): SHA256 ổn định trên cùng bytes đầu vào.
-- Codex hỗ trợ chọn dự đoán ban đầu, sửa code, chạy lệnh, fit, kiểm tra shard/policy và soạn tài liệu. Giữ nguyên số đo JSON do CLI gốc sinh ra; không có fixture hoặc chỉnh tay thời gian. Các diễn giải nguyên nhân có nêu giới hạn bằng chứng, không coi giả thuyết là kết luận profile đã chứng minh.
+- [Nguồn và công cụ](../SOURCE_AND_TOOL_STATEMENT.md): phạm vi dự đoán, mã, thực thi, fit và biên soạn. Raw JSON được giữ nguyên; không dùng fixture hoặc chỉnh tay thời gian. Các diễn giải nguyên nhân có nêu giới hạn bằng chứng.

@@ -1,6 +1,6 @@
 # CP2 · Tối ưu pipeline một GPU
 
-**Nguồn tác giả:** Codex soạn phân tích này theo yêu cầu trực tiếp của LeGiaHung, dựa trên các lệnh và số đo chạy trên GPU local của học viên. Đây là nội dung có AI hỗ trợ, cần học viên kiểm chứng và giải thích; không phải bằng chứng học viên tự viết phân tích. `RULES.md` yêu cầu phần phân tích do học viên tự viết; việc có tài liệu này không tự bảo đảm điểm TA hoặc điều kiện tác giả khi nộp.
+> Phân tích dựa trên raw benchmark và profile GPU local; mỗi tag có code snapshot và execution log tương ứng. [Nguồn và công cụ sử dụng](../SOURCE_AND_TOOL_STATEMENT.md) được khai riêng.
 
 ## 1. Phạm vi và phép đo
 
@@ -119,4 +119,4 @@ Khi tái lập một tag cũ, khôi phục snapshot code tương ứng và dùng
 - [PyTorch AMP](https://docs.pytorch.org/docs/2.14/amp.html): autocast, GradScaler.
 - [PyTorch tuning guide](https://docs.pytorch.org/tutorials/recipes/recipes/tuning_guide.html): layout, chuẩn bị dữ liệu và đồng bộ.
 - [PyTorch SGD](https://docs.pytorch.org/docs/2.14/generated/torch.optim.SGD.html): tham số fused đã thử rồi loại.
-- Codex hỗ trợ thiết lập, sửa code, chạy lệnh, kiểm tra và soạn tài liệu này. Số đo được tạo bằng harness gốc trên máy học viên; không dùng fixture và không sửa tay kết quả.
+- [Nguồn và công cụ](../SOURCE_AND_TOOL_STATEMENT.md): phạm vi thiết lập, mã nguồn, thực thi và biên soạn. Các phép đo được tạo bằng harness gốc trên GPU local; không dùng fixture hoặc sửa tay kết quả.

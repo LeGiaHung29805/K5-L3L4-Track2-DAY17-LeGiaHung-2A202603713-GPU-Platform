@@ -1,6 +1,6 @@
 # VisionLab 100 — thiết kế CP5
 
-> **Tác giả bản nháp:** Codex, theo yêu cầu của LeGiaHung, L3A, MSSV 2A202603713. Các số đo được tạo trên máy học viên bằng code đã lưu; các giả định được đánh dấu riêng. RULES.md yêu cầu thiết kế/báo cáo do học viên tự viết. Bản nháp AI này cần học viên tự kiểm chứng, giải thích và xử lý yêu cầu tác giả trước khi nộp; không tự bảo đảm điểm TA.
+> Thiết kế sử dụng số đo S1/S2 và benchmark HTTP/CUDA local; các giả định về tải, SLO, capacity và chi phí được đánh dấu riêng. [Nguồn và công cụ sử dụng](../SOURCE_AND_TOOL_STATEMENT.md) được khai đầy đủ.
 
 ## Tóm tắt đọc trong hai phút
 
@@ -8,7 +8,7 @@ VisionLab 100 phục vụ **100 trạm camera học tập × 5 FPS = 500 request
 
 Điểm tựa là số đo của **chính ứng dụng HTTP hai process**: 749.90 request/s, p95 51.65 ms local; open-loop 500 request/s hoàn tất 1.000/1.000 request. Sizing dùng mức giảm dự phòng thành 240 RPS/gateway và 384 RPS/classifier, không lấy 7.287 ảnh/s của benchmark S1 làm throughput API. Model chỉ đạt **37,55% top-1**: mọi kết quả dùng làm gợi ý học tập và phải được con người xác nhận, không tự động chấm điểm.
 
-Ngân sách minh họa **13.562 USD/ngày**, khoảng **0.001255741 USD/1.000 request**, tính cả **bốn GPU đã đặt chỗ kể cả lúc nhàn rỗi**. Đây là giá phân bổ nội bộ giả định, chưa phải báo giá nhà cung cấp hoặc hóa đơn thực tế. Chưa deploy Kubernetes và chưa xác nhận SLO trên WAN.
+Ngân sách minh họa **13,562 USD/ngày** (xấp xỉ 13,56 USD/ngày), khoảng **0,001255741 USD/1.000 request**, tính cả **bốn GPU đã đặt chỗ kể cả lúc nhàn rỗi**. Đây là giá phân bổ nội bộ giả định, chưa phải báo giá nhà cung cấp hoặc hóa đơn thực tế. Chưa deploy Kubernetes và chưa xác nhận SLO trên WAN.
 
 ## 1. Ứng dụng, tải và chất lượng
 
@@ -86,7 +86,7 @@ HPA/kỳ tính rate 1 phút không thể phản ứng trong 500 ms; vì thế sc
 
 ## 5. GPU, cô lập và quota nhiều team
 
-Chọn cùng lớp **RTX3050Ti Laptop 4GiB** đã đo, một GPU nguyên/pod. Pool tương lai bốn node GPU: tối đa ba phục vụ và một spare/rollout. User hiện chỉ có một GPU được đo; các node còn lại là đề xuất capacity, không phải tài sản đã được xác minh. Node label `visionlab.example/gpu-family=rtx3050ti` do quản trị đặt sau kiểm chứng model/driver, không suy ra tự động từ tên node. Kế hoạch Linux cần đo lại; chưa chứng minh cùng tốc độ như Windows.
+Chọn cùng lớp **RTX3050Ti Laptop 4GiB** đã đo, một GPU nguyên/pod. Pool tương lai bốn node GPU: tối đa ba phục vụ và một spare/rollout. Môi trường hiện chỉ có một GPU đã được đo; các node còn lại là đề xuất capacity, không phải tài sản đã được xác minh. Node label `visionlab.example/gpu-family=rtx3050ti` do quản trị đặt sau kiểm chứng model/driver, không suy ra tự động từ tên node. Kế hoạch Linux cần đo lại; chưa chứng minh cùng tốc độ như Windows.
 
 Không chọn time-slicing/MPS cho online tier: chỉ mới có số đo khi một workload dùng GPU; chưa có bằng chứng latency/cô lập khi chia sẻ. NVIDIA nêu time-slicing không có memory/fault isolation giữa replicas như MIG. Máy local báo MIG N/A; không đề xuất MIG slice cho GPU này. Dedicated giúp đơn giản contract, nhưng không chữa các bottleneck CPU/HTTP.
 
@@ -133,16 +133,16 @@ Kịch bản giả định sai: λ tăng3× thành1.500 RPS cần ceil(1500/168)
 
 ## 8. Chi phí, phương án rẻ hơn và điểm hòa vốn
 
-**Giá là giả định lập ngân sách, không phải giá cloud đã tra được:** GPU node-hour0,11USD gồm node/CPU host của worker; ví dụ capex1.200USD khấu hao3năm (~0,04566/h), power100W×0,15USD/kWh (=0,015/h), vận hành30USD/tháng (~0,04167/h), tổng~0,10233 làm tròn lên0,11. Các giá/chu kỳ này đều giả định, không phải giá mua máy hoặc giá điện của học viên. Gateway0,02USD/replica-hour; platform/monitoring/network nội bộ2USD/ngày. WAN egress ngoài campus, lưu ảnh, training và nhân sự ngoài khoản giả định chưa được báo giá.
+**Giá là giả định lập ngân sách, không phải giá cloud đã tra được:** GPU node-hour0,11USD gồm node/CPU host của worker; ví dụ capex1.200USD khấu hao3năm (~0,04566/h), power100W×0,15USD/kWh (=0,015/h), vận hành30USD/tháng (~0,04167/h), tổng~0,10233 làm tròn lên0,11. Các giá/chu kỳ này đều giả định, không phải giá mua máy hoặc tiền điện thực tế đã thanh toán. Gateway0,02USD/replica-hour; platform/monitoring/network nội bộ2USD/ngày. WAN egress ngoài campus, lưu ảnh, training và nhân sự ngoài khoản giả định chưa được báo giá.
 
 Phải phân biệt **GPU đang chạy Pod** và **GPU đã đặt chỗ**:
 
 - Active floor:2×24=**48 GPU-hour/ngày**; active cả ngày ở peak:3×24=**72 GPU-hour/ngày**.
 - Profile điển hình22−0,1 giờ floor +2,1 giờ peak ⇒ **50,1 active GPU-hour** và50,1 gateway-replica-hour.
 - Pool đặt chỗ cả spare:4×24=**96 GPU-hour/ngày** vẫn phải tính tiền; không nhận scale-down Pod là xóa chi phí node đã reserve.
-- Tổng:96×0,11 +50,1×0,02 +2 = **13.562 USD/ngày**.10,8 triệu request/ngày ⇒ **0.001255741 USD/1.000 request**. Nếu gateway cũng luôn ở peak24h, bound cùng giá là10,56+1,44+2=14USD/ngày, chưa tính rollout bất thường/egress thực.
+- Tổng:96×0,11 +50,1×0,02 +2 = **13,562 USD/ngày** (xấp xỉ 13,56 USD/ngày).10,8 triệu request/ngày ⇒ **0,001255741 USD/1.000 request**. Nếu gateway cũng luôn ở peak24h, bound cùng giá là10,56+1,44+2=14USD/ngày, chưa tính rollout bất thường/egress thực.
 
-**Economy:** giảm5→2FPS, chấp nhận một GPU và không có spare/HA GPU; gateway min1/peak2. Peak200RPS, avg50RPS; GPU1×24=24h, gateway26,1h. Tổng24×0,11+26,1×0,02+2=**5.162 USD/ngày**; xử lý4,32triệu request/ngày ⇒ **0.001194907 USD/1.000 request được xử lý**. Không dùng10,8triệu frame ban đầu làm mẫu số khi đã bỏ60% frame. Economy rẻ hơn theo ngày nhưng unit cost cao hơn vì fixed cost và ít request.
+**Economy:** giảm5→2FPS, chấp nhận một GPU và không có spare/HA GPU; gateway min1/peak2. Peak200RPS, avg50RPS; GPU1×24=24h, gateway26,1h. Tổng24×0,11+26,1×0,02+2=**5,162 USD/ngày**; xử lý4,32triệu request/ngày ⇒ **0.001194907 USD/1.000 request được xử lý**. Không dùng10,8triệu frame ban đầu làm mẫu số khi đã bỏ60% frame. Economy rẻ hơn theo ngày nhưng unit cost cao hơn vì fixed cost và ít request.
 
 Tiết kiệm **8.400 USD/ngày** trong mô hình reservation/chargeback, đổi lại độ phân giải thời gian giảm và mất GPU là gián đoạn toàn bộ phục vụ. Nếu thêm50USD chi phí cấu hình/chuyển đổi (giả định), hòa vốn50/8.400 = **5.95 ngày**, với điều kiện thật sự giải phóng được ba GPU reservation và tải giữ như giả định. Nếu máy đã mua và không tái phân bổ được, khấu hao không biến thành cash saving khi tắt Pod; phải tính lại bằng điện/vận hành thực, không dùng thời gian hòa vốn này như ROI mua phần cứng.
 
@@ -169,4 +169,4 @@ Lệnh benchmark tạo số đo mới; sao lưu/tạo tag trước khi chạy l�
 - [NVIDIA time-slicing và isolation](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html)
 - [Kueue ClusterQueue](https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/)
 - [Docker build context/ignore](https://docs.docker.com/build/concepts/context/)
-- Toàn bộ thông số thực nghiệm từ các raw JSON đã dẫn; số lập kế hoạch từ script derivation. Codex soạn code, thực thi phép đo, tính toán và bản nháp theo yêu cầu; chưa xác nhận học viên tự trình bày được.
+- Thông số thực nghiệm lấy từ các raw JSON đã dẫn; số lập kế hoạch từ script derivation. [Nguồn và phạm vi công cụ](../SOURCE_AND_TOOL_STATEMENT.md) được khai riêng; điểm vấn đáp và điều kiện tác giả chưa có kết quả.

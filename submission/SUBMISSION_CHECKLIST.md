@@ -1,11 +1,11 @@
 # Checklist nộp bài cá nhân
 
-Đối chiếu [SUBMISSION.md](../SUBMISSION.md). Checklist kỹ thuật do Codex kiểm tra;
-không đánh dấu thay học viên các mục tác giả, vấn đáp hoặc nộp LMS.
+Đối chiếu [SUBMISSION.md](../SUBMISSION.md). Trạng thái kỹ thuật được đối chiếu bằng lệnh kiểm tra và bằng chứng liên kết.
+Các sự kiện ngoài repo chỉ được đánh dấu khi có kết quả hoặc biên nhận.
 
 - [x] Repo đúng tên, cá nhân, public và không phải fork.
 - [x] MSSV thống nhất trong [student.txt](student.txt): 2A202603713.
-- [x] [Báo cáo](../report/individual/2A202603713_LeGiaHung.md) đúng tên, có lớp L3A, email và ngày học do học viên cung cấp.
+- [x] [Báo cáo](../report/individual/2A202603713_LeGiaHung.md) đúng tên, có đầy đủ lớp L3A, email và ngày học.
 - [x] Có STACK, OPTIMISE, FINDINGS, DESIGN và design.yaml; có đúng bốn file manifest.
 - [x] Có env/local, baseline, profile, tối thiểu ba lượt GPU hợp lệ và S1 export.
 - [x] Dự đoán S2 được commit tại ef7f6d2 trước matrix; nội dung giữ nguyên.
@@ -15,7 +15,7 @@ không đánh dấu thay học viên các mục tác giả, vấn đáp hoặc n
 - [x] Đã rà lịch sử trước công bố: không thấy mẫu token/private key; không track data, checkpoint hoặc .venv.
 - [x] Đã push đúng mốc b68b263 được duyệt và đối chiếu 189 blob GitHub với bản local.
 - [x] Đã bổ sung trang tổng hợp và tài liệu chuẩn bị vấn đáp, có nguồn AI.
-- [x] Đã viết đầy đủ [khai báo nguồn và công cụ](SOURCE_AND_TOOL_STATEMENT.md), nêu rõ phần Codex thực hiện và nguồn số đo.
+- [x] Đã viết đầy đủ [khai báo nguồn và công cụ](SOURCE_AND_TOOL_STATEMENT.md), nêu rõ phạm vi công cụ sử dụng và nguồn số đo.
 - [x] Đã viết phần tự đánh giá kỹ thuật trong báo cáo, có thành công, thử nghiệm không giúp ích và giới hạn kết luận.
 - [x] Đã soạn bản trình bày tham khảo khoảng hai phút và lời giải thích các con số trong [VIVA_GUIDE](VIVA_GUIDE.md).
 
@@ -24,9 +24,9 @@ không đánh dấu thay học viên các mục tác giả, vấn đáp hoặc n
 Các dòng dưới là xác nhận sự kiện hoặc quyết định bên ngoài repo, không phải ô
 văn bản chưa điền. Nội dung giải trình đã được soạn ở các tài liệu phía trên.
 
-- [ ] Có xác nhận học viên đáp ứng yêu cầu tác giả/TA chấp thuận phần AI hỗ trợ; hiện chưa có kết quả được cung cấp.
-- [ ] Có kết quả học viên đã tham gia và đạt vấn đáp; hiện chưa có biên bản được cung cấp.
-- [ ] Có biên nhận học viên đã nộp repo trên LMS; hiện chưa có biên nhận trong hồ sơ.
+- [ ] Có kết quả xác nhận yêu cầu tác giả/phạm vi AI hỗ trợ; hiện chưa có kết quả được cung cấp.
+- [ ] Có kết quả vấn đáp; hiện chưa có biên bản được cung cấp.
+- [ ] Có biên nhận nộp repo trên LMS; hiện chưa có biên nhận trong hồ sơ.
 
 ## Link để nộp
 
@@ -34,9 +34,9 @@ văn bản chưa điền. Nội dung giải trình đã được soạn ở các
 - [Mốc CP1–CP5 đã duyệt](https://github.com/LeGiaHung29805/K5-L3L4-Track2-DAY17-LeGiaHung-2A202603713-GPU-Platform/commit/b68b263ec3c9db2dd0a5352516c0f0794584ee0a)
 - [Báo cáo trên GitHub](https://github.com/LeGiaHung29805/K5-L3L4-Track2-DAY17-LeGiaHung-2A202603713-GPU-Platform/blob/main/report/individual/2A202603713_LeGiaHung.md)
 
-Ngày học đã được học viên xác nhận: **01/12/2026**. Hạn lab sáng theo đề:
+Ngày học đã xác nhận: **01/12/2026**. Hạn lab sáng theo đề:
 **23:59 GMT+7 ngày 01/12/2026**, trừ thông báo riêng của coach. Việc có repo public
-không tự tạo một bài nộp LMS. Chưa có xác nhận học viên đã nộp.
+không tự tạo một bài nộp LMS. Chưa có biên nhận nộp bài trong hồ sơ.
 
 Không cần làm bonus để đủ cấu trúc CP1–CP5. Không tự nhận bonus hoặc điểm TA khi
 chưa có bằng chứng/chấm tương ứng. Notebook Kaggle thử trước đây được giữ riêng,
