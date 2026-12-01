@@ -16,6 +16,13 @@ Có bằng chứng đo cho **9điểm**, và hồ sơ kỹ thuật để xét th
 Không cộng tự động thành10; điểm bonus và điều kiện tác giả do TA xác nhận.
 Phần D chính67/67 ước tính giữ riêng. [PLAN](PLAN.md) được commit trước lượt đo.
 
+## Hồ sơ cài đặt bổ sung
+
+[INSTALLATION.md](INSTALLATION.md) tập hợp CIM/registry/chữ ký driver, checksum
+DLL theo wheel gốc, CUDA API trực tiếp và bộ cài cùng phiên bản có preflight.
+[closure.json](../../results/bonus/driver_setup/closure.json) chỉ chuyển COMPLETE
+khi có receipt Administrator và audit GPU sau cài.
+
 ## Chạy lại
 
 Tại root với Python3.12/.venv và dependency theo [SETUP-yolox](../yolox/SETUP-yolox.md).

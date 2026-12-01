@@ -1,0 +1,17 @@
+{
+  "prepared_utc": "2026-12-01T17:07:09.047894+00:00",
+  "source_url": "https://us.download.nvidia.com/Windows/572.70/572.70-notebook-win10-win11-64bit-international-dch-whql.exe",
+  "installer_path": "data/driver57270/572.70-notebook-win10-win11-64bit-international-dch-whql.exe",
+  "installer_bytes": 845036880,
+  "installer_sha256": "fd81090a6dfe9dfe44e6862f0e29688319e25d62f4d9220a71c2335fd7b708da",
+  "authenticode": {
+    "Status": "Valid",
+    "Subject": "CN=NVIDIA Corporation, OU=2-J, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US",
+    "Thumbprint": "15F760D82C79D22446CC7D4806540BF632B1E104",
+    "TimestampSubject": "CN=Entrust Timestamp Authority - TSA1, O=\"Entrust, Inc.\", C=US"
+  },
+  "target_driver": "572.70",
+  "installation_performed": false,
+  "source_documentation": "https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/latest/windows.html",
+  "script_sha256": "f51186cda3d99a13002cbfe7c3c79e5eaa54c1255d23102c82f4cf48fa13ae21"
+}

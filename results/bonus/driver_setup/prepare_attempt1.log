@@ -1,0 +1,31 @@
+Verified range downloads 8/101
+Verified range downloads 16/101
+Verified range downloads 24/101
+Verified range downloads 32/101
+Verified range downloads 40/101
+Verified range downloads 48/101
+Verified range downloads 56/101
+Verified range downloads 64/101
+Verified range downloads 72/101
+Verified range downloads 80/101
+Verified range downloads 88/101
+Verified range downloads 96/101
+Verified range downloads 101/101
+Get-AuthenticodeSignature : The 'Get-AuthenticodeSignature' command was found in the module 
+'Microsoft.PowerShell.Security', but the module could not be loaded. For more information, run 'Import-Module 
+Microsoft.PowerShell.Security'.
+At E:\Lab_VinUni\Track2_Day17\data\driver57270\read_signature.ps1:1 char:4
++ $s=Get-AuthenticodeSignature -LiteralPath $args[0]; [pscustomobject]@ ...
++    ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Get-AuthenticodeSignature:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CouldNotAutoloadMatchingModule
+ 
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "E:\Lab_VinUni\Track2_Day17\submission\bonus\prepare_driver.py", line 89, in <module>
+    main()
+  File "E:\Lab_VinUni\Track2_Day17\submission\bonus\prepare_driver.py", line 74, in main
+    assert signature["Status"] == "Valid" and "NVIDIA Corporation" in signature["Subject"], signature
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'Status': '', 'Subject': None, 'Thumbprint': None, 'TimestampSubject': None}

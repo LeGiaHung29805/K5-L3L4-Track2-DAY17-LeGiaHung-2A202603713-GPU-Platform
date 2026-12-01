@@ -1,0 +1,14 @@
+{
+  "checked_utc": "2026-12-01T17:08:56.046917+00:00",
+  "status": "AWAITING_WINDOWS_UAC",
+  "installation_evidence_complete": false,
+  "signed_existing_driver_and_runtime_ladder": "PASS",
+  "technical_bonus_evidence_points": 9,
+  "historical_driver_installation": "Successful NVIDIA installer on 2025-04-18; before this task",
+  "remaining": [
+    "successful administrator driver-install receipt",
+    "fresh post-install GPU/runtime validation"
+  ],
+  "official_bonus_score": null,
+  "script_sha256": "10a33476a6ed22067ec4984934d8410dafe33d08f2662605cb58a1abcc5bcfbe"
+}

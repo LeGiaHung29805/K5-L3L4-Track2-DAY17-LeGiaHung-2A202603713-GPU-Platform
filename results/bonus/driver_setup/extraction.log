@@ -1,0 +1,33 @@
+
+7-Zip (r) 26.04 (x86) : Igor Pavlov : Public domain : 2026-10-05
+
+Scanning the drive for archives:
+1 file, 845036880 bytes (806 MiB)
+
+Extracting archive: E:\Lab_VinUni\Track2_Day17\data\driver57270\572.70-notebook-win10-win11-64bit-international-dch-whql.exe
+
+WARNINGS:
+There are data after the end of archive
+
+--
+Path = E:\Lab_VinUni\Track2_Day17\data\driver57270\572.70-notebook-win10-win11-64bit-international-dch-whql.exe
+Type = 7z
+WARNINGS:
+There are data after the end of archive
+Offset = 1037509
+Physical Size = 843989610
+Tail Size = 9761
+Headers Size = 15646
+Method = LZMA2:26 LZMA:20 BCJ2
+Solid = +
+Blocks = 2
+
+Everything is Ok
+
+Archives with Warnings: 1
+
+Warnings: 1
+Folders: 101
+Files: 1031
+Size:       3330497167
+Compressed: 845036880

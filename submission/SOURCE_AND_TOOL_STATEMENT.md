@@ -61,3 +61,11 @@ nguồn không tự thay thế điều kiện tác giả hoặc quyết định 
 | Điểm script công khai | 67/67 ước tính; ngưỡng GPU chưa hiệu chuẩn |
 | Điểm J, seed ẩn và điều kiện tác giả | Chưa có kết quả đánh giá được cung cấp |
 | Nộp LMS | Chưa có biên nhận trong hồ sơ; repo public không tự chứng minh đã nộp |
+
+## Bổ sung xác minh cài đặt
+
+[Hồ sơ cài đặt](bonus/INSTALLATION.md) bổ sung phép đọc CIM/registry, xác minh ký
+số driver, đối chiếu DLL với RECORD trong wheel và kiểm CUDA API trực tiếp.
+Chuẩn bị bộ cài NVIDIA cùng phiên bản và 7zr chính thức thực hiện trong data/.
+Lượt cài driver mới chỉ được xác nhận theo receipt và audit thực tế; quyền
+Administrator/UAC phải do Windows cấp, không được suy ra từ yêu cầu trong chat.

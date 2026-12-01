@@ -85,6 +85,10 @@ bằng chứng thiết kế; không thay kết quả triển khai Linux/cluster/
 | Python3.14t | 1 | Cùng executable/W1, GIL1/0,3lượt,4threads nhanh3,260× giữa hai mode |
 | Driver/CUDA/PyTorch local | 1 cần xét | Log NVIDIA installer18/04/2025 thành công, cài lại wheelCUDA12.6 trong.venv và ladder đạt; log không chứng minh ai khởi tạo cài driver |
 
+[Hồ sơ cài đặt chi tiết](../bonus/INSTALLATION.md) có kiểm ký số/CIM/registry,
+đối chiếu DLL với wheel và CUDA API trực tiếp; trạng thái lượt cài mới ở
+[closure](../../results/bonus/driver_setup/closure.json).
+
 [Audit bonus](../../results/bonus/verification.json) đạt; [mục lục/lệnh chạy lại](../bonus/README.md).
 Bằng chứng kỹ thuật bao phủ9điểm ở ba nhóm đầu; mục+1 cài đặt trình lịch sử để TA
 đối chiếu yêu cầu tự cài. Không tự kết luận đã được10điểm bonus. Raw core, dự đoán

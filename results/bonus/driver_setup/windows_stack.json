@@ -1,0 +1,65 @@
+{
+  "collected_utc": "2026-12-01T16:57:45.6315295Z",
+  "collector_sha256": "29f9b4a00b5f5229ab44dd6c90ff58c033c3ce019e3b20028c6efaac819000b0",
+  "is_administrator": false,
+  "gpu_signed_driver": [
+    {
+      "DeviceName": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "DriverVersion": "32.0.15.7270",
+      "DriverDateUtc": "2025-03-03T00:00:00.0000000Z",
+      "InfName": "oem24.inf",
+      "IsSigned": true,
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    }
+  ],
+  "installed_product": [
+    {
+      "DisplayName": "NVIDIA Graphics Driver 572.70",
+      "DisplayVersion": "572.70",
+      "InstallDate": "20250418"
+    }
+  ],
+  "files": [
+    {
+      "name": "oem24.inf",
+      "file_version": null,
+      "bytes": 1225357,
+      "sha256": "882faf6c1265f7347b3bfb30b40f4b73f4346a1dbfb559c1f9489833a2bf43fc",
+      "signature_status": "Valid",
+      "signer": "CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "nvaci.inf",
+      "file_version": null,
+      "bytes": 1225357,
+      "sha256": "882faf6c1265f7347b3bfb30b40f4b73f4346a1dbfb559c1f9489833a2bf43fc",
+      "signature_status": "Valid",
+      "signer": "CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "nvcuda.dll",
+      "file_version": "32.0.15.7270",
+      "bytes": 3944616,
+      "sha256": "f0c7c13342c4a240b25eac46540ae06f127ec27b81e1f623d2b43ce95a2f04ed",
+      "signature_status": "Valid",
+      "signer": "CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "nvidia-smi.exe",
+      "file_version": "8.17.15.7270",
+      "bytes": 904336,
+      "sha256": "9183e4468299f06bf3d0bedbf571a3239ba114e35d7fead4179ed12ea06cd781",
+      "signature_status": "Valid",
+      "signer": "CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "nvlddmkm.sys",
+      "file_version": "32.0.15.7270",
+      "bytes": 95755408,
+      "sha256": "fd3db6298453564bad0e1086b3d49c89628d1cce78d9701ce94cb0c0e2b25151",
+      "signature_status": "Valid",
+      "signer": "CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    }
+  ],
+  "scope": "Read-only CIM, installed product and selected driver files; no device instance or account name collected."
+}
