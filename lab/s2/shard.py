@@ -7,11 +7,18 @@ There are two separate problems in the code below.
 """
 from __future__ import annotations
 
+import hashlib
+
 
 def shard_key(parcel_id: str) -> str:
     # parcel ids look like "HCM-0042-0000137": depot - route - sequence
-    return parcel_id.split("-")[0]
+    # Include route and sequence so a busy depot does not become one hot shard.
+    return parcel_id
 
 
 def shard_of(key: str, n: int) -> int:
-    return hash(key) % n
+    if type(n) is not int or n < 1:
+        raise ValueError("n must be a positive integer")
+    # Unlike Python's salted hash(), this digest is identical in every process.
+    digest = hashlib.sha256(key.encode("utf-8")).digest()
+    return int.from_bytes(digest, "big") % n

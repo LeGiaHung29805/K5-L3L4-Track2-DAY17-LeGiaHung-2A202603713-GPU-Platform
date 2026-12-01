@@ -50,15 +50,44 @@ def policy_cpu(obs: Obs, mem: dict) -> int:
 
 
 def policy_queue(obs: Obs, mem: dict) -> int:
-    """TODO (section 2, stage 6): scale on the work that is waiting, not on CPU.
+    """Estimate demand from queue growth, allow for cold start, then drain backlog.
 
-    Things a good answer thinks about (no formula given on purpose):
-      * how much work one worker clears per decision interval
-      * workers that are still starting will help soon, but not now
-      * a burst that lasts less than one cold start
-      * scaling down too eagerly, then paying the cold start again
+    Return a total worker target, counting starting workers once. Only shed one
+    worker per decision after a quiet window; never cancel workers still starting.
     """
-    raise NotImplementedError("TODO: section 2, stage 6")
+    current = obs.ready + obs.starting
+    capacity = max(1e-6, obs.capacity)
+    waiting = max(0, obs.waiting)
+    cold = max(0.0, obs.cold_s)
+    previous = mem.get("queue_previous")
+    mem["queue_previous"] = (obs.t, waiting, obs.ready)
+    mem.setdefault("queue_last_backlog", obs.t)
+
+    if waiting:
+        mem["queue_last_backlog"] = obs.t
+        if previous is not None and obs.t > previous[0]:
+            dt = obs.t - previous[0]
+            # With backlog, old ready workers can serve at capacity during dt.
+            service_rate = min(previous[2], obs.ready) * capacity
+            arrival_rate = max(0.0, (waiting - previous[1]) / dt + service_rate)
+        else:
+            arrival_rate = obs.ready * capacity + waiting / DECIDE_EVERY
+        old_rate = mem.get("queue_arrival_rate", arrival_rate)
+        # React promptly to growth; smooth falling demand to avoid oscillation.
+        rate = max(arrival_rate, 0.6 * arrival_rate + 0.4 * old_rate)
+        mem["queue_arrival_rate"] = rate
+        projected = waiting + max(0.0, rate - obs.ready * capacity) * cold
+        drain_s = max(DECIDE_EVERY, cold)
+        desired = math.ceil((rate + projected / drain_s) / capacity)
+        desired = max(current, desired)
+    else:
+        quiet_s = max(3 * DECIDE_EVERY, cold)
+        if obs.starting or obs.t - mem["queue_last_backlog"] < quiet_s:
+            desired = current
+        else:
+            desired = current - 1
+            mem["queue_arrival_rate"] = 0.0
+    return max(MIN_WORKERS, min(MAX_WORKERS, desired))
 
 
 POLICIES = {"cpu": policy_cpu, "queue": policy_queue}
