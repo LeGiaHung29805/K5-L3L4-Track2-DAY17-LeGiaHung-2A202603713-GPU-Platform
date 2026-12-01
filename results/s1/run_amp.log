@@ -1,0 +1,11 @@
+[s1] train · tag=amp
+  step    0  loss 2.512
+  step  100  loss 3.562
+  step  200  loss 2.211
+  step  300  loss 2.119
+  step  400  loss 1.991
+  step  500  loss 1.963
+  step  600  loss 1.852
+     725 img/s · epoch 13.8s
+[s1] infer · tag=amp
+     1669 img/s · p50 4.10 ms · p95 7.95 ms · cold 0.2s · agreement 1.000
