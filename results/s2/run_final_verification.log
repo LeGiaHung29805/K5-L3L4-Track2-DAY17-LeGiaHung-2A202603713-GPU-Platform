@@ -1,0 +1,41 @@
+{
+  "recorded_by": "Codex execution assistant",
+  "verified_at_utc": "2026-12-01T14:53:48.499509+00:00",
+  "cp2": {
+    "technical_checks": "PASS",
+    "s1_public_script_estimate": "25/25 (uncalibrated GPU thresholds; not official grade)",
+    "analysis": "submission/s1/OPTIMISE.md",
+    "analysis_authorship": "AI-assisted draft explicitly requested by student; course authorship/TA review pending"
+  },
+  "cp3": {
+    "predictions_commit": "ef7f6d2",
+    "predictions_unchanged_sha256": "6af5f0ebcdca5e3611ac3dceee53e9da355d3b1bd40df0ad5bb942daff5d4dd4",
+    "predictions_commit_precedes_first_matrix": true,
+    "predictions_authorship": "AI-proposed forecasts explicitly requested before measurement",
+    "n_workers": 4,
+    "starter_successful_matrix_cells": 8,
+    "fixed_successful_matrix_cells": 12,
+    "matrix": "results/s2/matrix.json",
+    "spawn": "PASS",
+    "functional_tests_passed": 10,
+    "source_matches_committed_snapshot": true,
+    "scaling_process_counts": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "scaling": "results/s2/scale_w1_processes.json",
+    "amdahl_serial_fraction": 0.19491056173712804,
+    "amdahl_fit": "results/s2/amdahl_fit.json",
+    "analysis": "submission/s2/FINDINGS.md"
+  },
+  "frozen_files_verified": 15,
+  "local_document_links_verified": 31,
+  "pending": [
+    "Student review, course authorship requirements and TA oral explanation",
+    "CP4 shard/autoscale and complete S2 export",
+    "CP5 and individual report"
+  ]
+}
+CP2_CP3_VERIFICATION_OK

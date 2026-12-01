@@ -1,0 +1,52 @@
+{
+  "recorded_by": "Codex execution assistant",
+  "kind": "derived fit; raw measurements unchanged",
+  "created_at_utc": "2026-12-01T14:50:44.126934+00:00",
+  "source": "results/s2/scale_w1_processes.json",
+  "source_sha256": "fb056314667506a1c744a6f54fa780d7e6aa2621acf9f571b8da60437e8eed0d",
+  "method": "unweighted least squares in T(n)/T(1), constrained to 0<=s<=1",
+  "formula": "T(n)/T(1) = 1/n + s*(1-1/n)",
+  "serial_fraction": 0.19491056173712804,
+  "unconstrained_serial_fraction": 0.19491056173712804,
+  "normalized_time_rmse": 0.04485115172809056,
+  "idealized_asymptotic_speedup": 5.130558298573271,
+  "rows": [
+    {
+      "n": 1,
+      "seconds": 2.4220914999896195,
+      "speedup": 1.0,
+      "efficiency": 1.0,
+      "fitted_speedup": 1.0,
+      "normalized_time_residual": 0.0
+    },
+    {
+      "n": 2,
+      "seconds": 1.2954519999912009,
+      "speedup": 1.8696883404449345,
+      "efficiency": 0.9348441702224672,
+      "fitted_speedup": 1.6737654382202924,
+      "normalized_time_residual": -0.06260678319754176
+    },
+    {
+      "n": 4,
+      "seconds": 0.8953487999970093,
+      "speedup": 2.70519321631716,
+      "efficiency": 0.67629830407929,
+      "fitted_speedup": 2.5240865929089114,
+      "normalized_time_residual": -0.026523558722676532
+    },
+    {
+      "n": 8,
+      "seconds": 0.8575572999834549,
+      "speedup": 2.824407768479552,
+      "efficiency": 0.353050971059944,
+      "fitted_speedup": 3.383559550875213,
+      "normalized_time_residual": 0.058509783589460795
+    }
+  ],
+  "limitations": [
+    "T(1) uses the process runner and includes startup/IPC.",
+    "The fitted s includes effective overhead and is not pure algorithmic serial work.",
+    "One measurement per n; no confidence interval; do not guarantee 1/s on other n."
+  ]
+}
