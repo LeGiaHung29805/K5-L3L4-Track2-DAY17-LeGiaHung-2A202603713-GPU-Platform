@@ -1,0 +1,11 @@
+[s1] train · tag=fused_sgd
+  step    0  loss 2.512
+  step  100  loss nan
+  step  200  loss nan
+  step  300  loss nan
+  step  400  loss nan
+  step  500  loss nan
+  step  600  loss nan
+     898 img/s · epoch 11.1s
+[s1] infer · tag=fused_sgd
+     7522 img/s · p50 5.64 ms · p95 7.52 ms · cold 0.2s · agreement 1.000
