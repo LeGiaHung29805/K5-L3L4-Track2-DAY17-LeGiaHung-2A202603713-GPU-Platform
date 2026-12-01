@@ -1,0 +1,21 @@
+  w1/processes: AttributeError: Can't get local object 'run_processes.<locals>.<lambda>'
+  w2/processes: AttributeError: Can't get local object 'run_processes.<locals>.<lambda>'
+  w3/processes: AttributeError: Can't get local object 'run_processes.<locals>.<lambda>'
+  w3/async: NotImplementedError: TODO: section 2, stage 4
+
+speed-up vs sequential, n=4 workers (higher is better)
+  w1 sequential  ███████·····················  1.00×  (2.17s)
+  w1 threads     ████████····················  1.13×  (1.92s)
+  w1 processes   ···························· failed
+  w1 async       ██████······················  0.86×  (2.52s)
+
+  w2 sequential  ███████·····················  1.00×  (1.83s)
+  w2 threads     ██████████████████████████··  3.70×  (0.49s)
+  w2 processes   ···························· failed
+  w2 async       ████████····················  1.12×  (1.64s)
+
+  w3 sequential  ███████·····················  1.00×  (6.51s)
+  w3 threads     ████████████████████████████  4.06×  (1.60s)
+  w3 processes   ···························· failed
+  w3 async       ···························· failed
+
