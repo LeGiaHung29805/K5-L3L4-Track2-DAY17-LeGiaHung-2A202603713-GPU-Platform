@@ -1,0 +1,6 @@
+APP_READY worker: 5.401s
+APP_READY gateway: 0.609s
+stream_200_rps {'requests': 1000, 'concurrency': 32, 'offered_rps': 200, 'successful': 1000, 'wall_s': 5.054170600022189, 'successful_rps': 197.85640001855293, 'mean_latency_ms': 39.493830408813665, 'p95_latency_ms': 61.104034988966305, 'p99_latency_ms': 65.0568129919702, 'top1_accuracy': 0.369, 'review_fraction': 0.693, 'actual_mean_batch': 3.4722222222222223}
+stream_350_rps {'requests': 1000, 'concurrency': 32, 'offered_rps': 350, 'successful': 1000, 'wall_s': 2.911805399984587, 'successful_rps': 343.42954374811353, 'mean_latency_ms': 42.778081946773455, 'p95_latency_ms': 62.88154714275151, 'p99_latency_ms': 68.19630226877052, 'top1_accuracy': 0.369, 'review_fraction': 0.693, 'actual_mean_batch': 5.882352941176471}
+stream_500_rps {'requests': 1000, 'concurrency': 32, 'offered_rps': 500, 'successful': 1000, 'wall_s': 2.079188100004103, 'successful_rps': 480.9569658454791, 'mean_latency_ms': 39.911805702897254, 'p95_latency_ms': 56.72664499725215, 'p99_latency_ms': 68.02624702249886, 'top1_accuracy': 0.369, 'review_fraction': 0.693, 'actual_mean_batch': 8.0}
+VISIONLAB_APP_BENCHMARK_OK

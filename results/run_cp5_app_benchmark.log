@@ -1,0 +1,5 @@
+APP_READY worker: 10.171s
+APP_READY gateway: 0.609s
+worker_http {'requests': 2000, 'concurrency': 32, 'successful': 2000, 'wall_s': 2.5843541999929585, 'successful_rps': 773.8877279304243, 'mean_latency_ms': 40.86813740011712, 'p95_latency_ms': 65.0803099721088, 'p99_latency_ms': 85.67209800035926, 'top1_accuracy': 0.3755, 'review_fraction': 0.6965, 'actual_mean_batch': 17.391304347826086}
+gateway_to_gpu {'requests': 2000, 'concurrency': 32, 'successful': 2000, 'wall_s': 2.6670083999924827, 'successful_rps': 749.9038998173523, 'mean_latency_ms': 41.775233699474484, 'p95_latency_ms': 51.65496501576854, 'p99_latency_ms': 63.69507997500477, 'top1_accuracy': 0.3755, 'review_fraction': 0.6965, 'actual_mean_batch': 16.0}
+VISIONLAB_APP_BENCHMARK_OK

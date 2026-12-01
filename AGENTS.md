@@ -20,7 +20,11 @@ student authorship or guarantee TA acceptance. Keep the assignment RULES.md inta
 Commit initial predictions before matrix/scaling and never rewrite them afterwards.
 The latest user request authorizes rechecking CP3 and completing CP4 locally:
 sharding, queue autoscaling, A/B simulation, S2 export, and the corresponding
-clearly attributed FINDINGS draft. CP5 remains out of scope.
+clearly attributed FINDINGS draft. The latest request now also authorizes CP5:
+create an attributed design, 2-4 manifests, a report draft, and rubric checks using
+the measured S1/S2 evidence. A small local application benchmark is authorized to
+validate design assumptions. Do not deploy, purchase cloud capacity, push, or submit
+to LMS without authorization. Clearly distinguish measured and assumed numbers.
 Keep Kaggle notebooks private
 unless public publication is explicitly authorized.
 The user explicitly requires an independent empty personal repository, not a fork.
@@ -44,8 +48,9 @@ Keep the current execution commits local until publication is authorized.
 - For the current explicitly requested completion, draft OPTIMISE.md and the CP3/CP4
   portions of FINDINGS.md with clear Codex attribution and actual raw sources.
   The student must check the course's authorship requirements before submission.
-  Do not write DESIGN.* or the individual report in this scope. The existing
-  submission/s3/DESIGN.md and renamed report are untouched starter templates.
+  The user also requests the CP5 design and report; draft DESIGN.md and the
+  individual report with explicit AI attribution and no invented personal details.
+  Preserve the course's authorship rules and note that TA acceptance is unverified.
 - The user explicitly authorized Codex to draft nine initial S2 predictions and
   reasons and select n_workers. Mark this authorship in predictions.yaml and commit
   before the first matrix run. Never change predictions after measuring.
