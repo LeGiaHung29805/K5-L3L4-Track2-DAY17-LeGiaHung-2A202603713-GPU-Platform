@@ -1,0 +1,29 @@
+{
+  "python": "3.12.10",
+  "os": "Windows 10",
+  "machine": "AMD64",
+  "cpu_count": 12,
+  "node_hash": "7e07e0d97a74",
+  "time": 1796118189.4525404,
+  "nvidia_smi": {
+    "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "driver": "572.70",
+    "memory": "4096 MiB",
+    "uuid_hash": "95a61e7e52cf"
+  },
+  "torch": "2.14.1+cu126",
+  "torch_cuda": "12.6",
+  "torch_hip": null,
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "capability": [
+    8,
+    6
+  ],
+  "cudnn": 91002,
+  "mps_available": false,
+  "spawn_ok": true,
+  "io_ok": true,
+  "py_ok": true,
+  "suggested_n_workers": 8
+}
