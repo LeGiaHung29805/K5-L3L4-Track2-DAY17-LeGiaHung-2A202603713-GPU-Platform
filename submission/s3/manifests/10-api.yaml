@@ -1,0 +1,187 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: visionlab-api
+  namespace: visionlab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: visionlab-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: visionlab-api
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '8080'
+        prometheus.io/path: /metrics
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 20
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: api
+        image: visionlab-gateway:cp5-local
+        imagePullPolicy: IfNotPresent
+        args:
+        - --role
+        - gateway
+        - --host
+        - 0.0.0.0
+        - --port
+        - '8080'
+        - --upstream
+        - http://visionlab-gpu:8080
+        ports:
+        - name: http
+          containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: model-contract
+        env:
+        - name: HOME
+          value: /tmp
+        - name: CUDA_CACHE_PATH
+          value: /tmp/cuda
+        resources:
+          requests:
+            cpu: '1'
+            memory: 256Mi
+          limits:
+            cpu: '4'
+            memory: 512Mi
+        startupProbe:
+          httpGet:
+            path: /livez
+            port: http
+          periodSeconds: 1
+          failureThreshold: 120
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: http
+          periodSeconds: 2
+          failureThreshold: 2
+        livenessProbe:
+          httpGet:
+            path: /livez
+            port: http
+          periodSeconds: 10
+          failureThreshold: 3
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: tmp
+        emptyDir:
+          sizeLimit: 512Mi
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app: visionlab-api
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: visionlab-api
+  namespace: visionlab
+spec:
+  selector:
+    app: visionlab-api
+  ports:
+  - port: 8080
+    targetPort: http
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: visionlab-api
+  namespace: visionlab
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: visionlab-api
+  minReplicas: 2
+  maxReplicas: 3
+  metrics:
+  - type: Pods
+    pods:
+      metric:
+        name: visionlab_rps
+      target:
+        type: AverageValue
+        averageValue: '168.0'
+  - type: Pods
+    pods:
+      metric:
+        name: visionlab_concurrency
+      target:
+        type: AverageValue
+        averageValue: '13.44'
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+      - type: Pods
+        value: 2
+        periodSeconds: 15
+    scaleDown:
+      stabilizationWindowSeconds: 60
+      policies:
+      - type: Pods
+        value: 1
+        periodSeconds: 60
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: visionlab-api
+  namespace: visionlab
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: visionlab-api
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: visionlab
+  namespace: visionlab
+spec:
+  ingressClassName: campus
+  tls:
+  - hosts:
+    - visionlab.example.invalid
+    secretName: visionlab-tls
+  rules:
+  - host: visionlab.example.invalid
+    http:
+      paths:
+      - path: /classify
+        pathType: Prefix
+        backend:
+          service:
+            name: visionlab-api
+            port:
+              number: 8080

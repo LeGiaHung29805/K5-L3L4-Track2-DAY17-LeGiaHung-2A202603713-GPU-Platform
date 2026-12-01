@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: visionlab
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: serving-budget
+  namespace: visionlab
+spec:
+  hard:
+    requests.nvidia.com/gpu: '4'
+    requests.cpu: '16'
+    limits.cpu: '34'
+    requests.memory: 16Gi
+    limits.memory: 24Gi
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: model-contract
+  namespace: visionlab
+data:
+  MODEL_SHA256: e6aecd4a4e1790d0c803e1b9ecbcff6798f15be77cdf312a33908ed186ed864d
+  PIPELINE_SHA256: 891493df3830798d8778cc6b5e975eac657ff2c06475dcaa7b0bebc411d26752
+  MAX_QUEUE_AGE_S: '0.1'
+  CONFIDENCE_THRESHOLD: '0.55'
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: adapter-rules-template
+  namespace: visionlab
+data:
+  config.yaml: "rules:\n- seriesQuery: visionlab_requests{namespace=\"visionlab\"\
+    ,pod!=\"\"}\n  resources:\n    overrides:\n      namespace:\n        resource:\
+    \ namespace\n      pod:\n        resource: pod\n  name:\n    matches: ^visionlab_requests$\n\
+    \    as: visionlab_rps\n  metricsQuery: sum(rate(<<.Series>>{<<.LabelMatchers>>}[1m]))\
+    \ by (<<.GroupBy>>)\n- seriesQuery: visionlab_active{namespace=\"visionlab\",pod!=\"\
+    \"}\n  resources:\n    overrides:\n      namespace:\n        resource: namespace\n\
+    \      pod:\n        resource: pod\n  name:\n    matches: ^visionlab_active$\n\
+    \    as: visionlab_concurrency\n  metricsQuery: sum(<<.Series>>{<<.LabelMatchers>>})\
+    \ by (<<.GroupBy>>)\n- seriesQuery: visionlab_pending{namespace=\"visionlab\"\
+    ,pod!=\"\"}\n  resources:\n    overrides:\n      namespace:\n        resource:\
+    \ namespace\n      pod:\n        resource: pod\n  name:\n    matches: ^visionlab_pending$\n\
+    \    as: visionlab_queue_depth\n  metricsQuery: sum(<<.Series>>{<<.LabelMatchers>>})\
+    \ by (<<.GroupBy>>)\n"

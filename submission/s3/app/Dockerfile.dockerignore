@@ -1,0 +1,12 @@
+**
+!requirements.txt
+!requirements-gpu.txt
+!lab/
+!lab/**
+!submission/
+!submission/s3/
+!submission/s3/app/
+!submission/s3/app/**
+!results/
+!results/s1/
+!results/s1/ckpt_train_batch32.pt

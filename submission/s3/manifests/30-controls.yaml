@@ -1,0 +1,154 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: prewarm
+  namespace: visionlab
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prewarm
+  namespace: visionlab
+rules:
+- apiGroups:
+  - autoscaling
+  resources:
+  - horizontalpodautoscalers
+  resourceNames:
+  - visionlab-api
+  - visionlab-gpu
+  verbs:
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prewarm
+  namespace: visionlab
+subjects:
+- kind: ServiceAccount
+  name: prewarm
+  namespace: visionlab
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prewarm
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: prewarm
+  namespace: visionlab
+spec:
+  schedule: 59 8 * * *
+  timeZone: Asia/Bangkok
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 30
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 30
+      template:
+        spec:
+          restartPolicy: Never
+          serviceAccountName: prewarm
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+          - name: patch
+            image: visionlab-gateway:cp5-local
+            imagePullPolicy: IfNotPresent
+            command:
+            - python
+            - -m
+            - submission.s3.app.prewarm
+            args:
+            - --minimum
+            - '3'
+            resources:
+              requests:
+                cpu: 50m
+                memory: 32Mi
+              limits:
+                cpu: 100m
+                memory: 64Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                - ALL
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: reset-floor
+  namespace: visionlab
+spec:
+  schedule: 0 11 * * *
+  timeZone: Asia/Bangkok
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 30
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 30
+      template:
+        spec:
+          restartPolicy: Never
+          serviceAccountName: prewarm
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+          - name: patch
+            image: visionlab-gateway:cp5-local
+            imagePullPolicy: IfNotPresent
+            command:
+            - python
+            - -m
+            - submission.s3.app.prewarm
+            args:
+            - --minimum
+            - '2'
+            resources:
+              requests:
+                cpu: 50m
+                memory: 32Mi
+              limits:
+                cpu: 100m
+                memory: 64Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                - ALL
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gpu-ingress
+  namespace: visionlab
+spec:
+  podSelector:
+    matchLabels:
+      app: visionlab-gpu
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: visionlab-api
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: monitoring
+    ports:
+    - protocol: TCP
+      port: 8080

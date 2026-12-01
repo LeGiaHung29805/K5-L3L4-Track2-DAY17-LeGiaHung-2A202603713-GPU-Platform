@@ -1,0 +1,50 @@
+{
+  "tiers": [
+    {
+      "name": "api-gateway",
+      "kind": "Deployment",
+      "bound": "io",
+      "load_share": 1.0,
+      "per_replica_rps": 240,
+      "target_util": 0.7,
+      "replicas_peak": 3,
+      "replicas_min": 2,
+      "latency_s": 0.08,
+      "in_flight": 40.0,
+      "cold_start_s": 2.0,
+      "scale_signal": "concurrency",
+      "gpu": {
+        "type": "none",
+        "per_replica": 0,
+        "sharing": "none"
+      }
+    },
+    {
+      "name": "gpu-classifier",
+      "kind": "Deployment",
+      "bound": "gpu",
+      "load_share": 1.0,
+      "per_replica_rps": 384,
+      "target_util": 0.6,
+      "replicas_peak": 3,
+      "replicas_min": 2,
+      "latency_s": 0.06,
+      "in_flight": 30.0,
+      "cold_start_s": 45.0,
+      "scale_signal": "queue_depth",
+      "gpu": {
+        "type": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+        "per_replica": 1,
+        "sharing": "dedicated"
+      }
+    }
+  ],
+  "daily_cost": 13.562000000000001,
+  "economy_cost": 5.162,
+  "manifests": [
+    "00-platform.yaml",
+    "10-api.yaml",
+    "20-gpu.yaml",
+    "30-controls.yaml"
+  ]
+}
