@@ -1,6 +1,6 @@
 # Stack môi trường S1 · GPU local
 
-Thông tin được đối chiếu từ `results/env.json` của lần chạy local hiện tại. Codex hỗ trợ thiết lập và thực thi; học viên cần tự kiểm chứng và giải thích trong vấn đáp.
+Thông tin được đối chiếu từ `results/env.json` của lần chạy local hiện tại. Codex hỗ trợ thiết lập, sửa pipeline, thực thi và kiểm tra; số đo do benchmark gốc sinh ra. Học viên cần tự kiểm chứng và giải thích trong vấn đáp, đồng thời khai công cụ và mục đích sử dụng trong báo cáo cá nhân.
 
 | Tầng | Phiên bản / thiết bị thực tế |
 |---|---|
@@ -31,4 +31,7 @@ Chuỗi thực thi: pipeline Python → PyTorch/torchvision → CUDA runtime + c
 
 - [NVIDIA CUDA compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html)
 - [CUDA 12.6 Programming Guide, binary compatibility](https://docs.nvidia.com/cuda/archive/12.6.3/cuda-c-programming-guide/index.html#binary-compatibility)
+- [PyTorch AMP: autocast và GradScaler](https://docs.pytorch.org/docs/2.14/amp.html)
+- [PyTorch tuning guide: channels-last và chuẩn bị dữ liệu](https://docs.pytorch.org/tutorials/recipes/recipes/tuning_guide.html)
+- [PyTorch SGD: fused implementation đã thử và loại do loss không hữu hạn](https://docs.pytorch.org/docs/2.14/generated/torch.optim.SGD.html)
 - Bằng chứng chính: `results/env.json`, `results/local.json`, `results/s1/bench_baseline.json`.

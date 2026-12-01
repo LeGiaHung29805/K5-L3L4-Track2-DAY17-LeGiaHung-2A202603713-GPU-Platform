@@ -1,0 +1,133 @@
+{
+  "recorded_by": "Codex execution assistant",
+  "scope": "CP1/CP2 technical checks; not student-authored analysis",
+  "verified_at_utc": "2026-12-01T14:39:50.120392+00:00",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "cp1_environment_local_and_data": "PASS",
+  "frozen_files_verified": 15,
+  "finite_gpu_candidates_excluding_baseline": 6,
+  "selected_tag": "train_batch32",
+  "all_candidate_source_snapshots_match": true,
+  "all_candidate_loss_agreement_and_timing_guards": "PASS",
+  "selected_checkpoint_finite": true,
+  "independent_preprocessing_max_abs_error": 4.76837158203125e-07,
+  "selected_export_matches_raw": true,
+  "public_s1_script_estimate": {
+    "earned": 25,
+    "possible": 25,
+    "gpu_thresholds_calibrated": false,
+    "items": {
+      "s1.baseline valid on a GPU": {
+        "earned": 3,
+        "possible": 3
+      },
+      "s1.≥3 optimised runs, predictions unchanged": {
+        "earned": 6,
+        "possible": 6
+      },
+      "s1.infer speed-up 3.42× (floor 2.0× for NVIDIA GeForce RTX 3050 Ti Laptop GPU)": {
+        "earned": 8,
+        "possible": 8
+      },
+      "s1.train speed-up 1.23×, loss not worse": {
+        "earned": 4,
+        "possible": 4
+      },
+      "s1.timings internally consistent": {
+        "earned": 2,
+        "possible": 2
+      },
+      "s1.results/s1.json exported from a real run": {
+        "earned": 2,
+        "possible": 2
+      },
+      "s1.submission/s1/STACK.md present (TA reads it)": {
+        "earned": 0,
+        "possible": 0
+      },
+      "s1.submission/s1/OPTIMISE.md present (TA reads it)": {
+        "earned": 0,
+        "possible": 0
+      }
+    }
+  },
+  "rejected_experiments": [
+    {
+      "tag": "fused_sgd",
+      "reason": "nonfinite losses and weights",
+      "unchanged_raw_json": "results/s1/failed/bench_fused_sgd.json",
+      "source_snapshot": "submission/s1/pipeline_snapshots/fused_sgd.py"
+    }
+  ],
+  "runs": [
+    {
+      "tag": "amp",
+      "train_img_s": 724.6256775784469,
+      "infer_img_s": 1668.5739857997175,
+      "train_speedup": 0.8137874252319759,
+      "infer_speedup": 0.7452485478838534,
+      "loss_tail_mean": 1.8476666870117187,
+      "agreement": 0.9995
+    },
+    {
+      "tag": "amp_channels_last",
+      "train_img_s": 770.5671994892866,
+      "infer_img_s": 1673.7099169402502,
+      "train_speedup": 0.8653818331916817,
+      "infer_speedup": 0.7475424498966424,
+      "loss_tail_mean": 1.863038604736328,
+      "agreement": 1.0
+    },
+    {
+      "tag": "amp_cl_batch128",
+      "train_img_s": 769.3588793193551,
+      "infer_img_s": 3779.967344690465,
+      "train_speedup": 0.8640248349643618,
+      "infer_speedup": 1.6882770549301171,
+      "loss_tail_mean": 1.863038604736328,
+      "agreement": 1.0
+    },
+    {
+      "tag": "baseline",
+      "train_img_s": 890.4360710315563,
+      "infer_img_s": 2238.9496638908768,
+      "train_speedup": 1.0,
+      "infer_speedup": 1.0,
+      "loss_tail_mean": 1.8376384773254395,
+      "agreement": 1.0
+    },
+    {
+      "tag": "deferred_loss",
+      "train_img_s": 789.0191385911606,
+      "infer_img_s": 7417.173352617648,
+      "train_speedup": 0.886104195753317,
+      "infer_speedup": 3.312791471929737,
+      "loss_tail_mean": 1.8506832885742188,
+      "agreement": 0.998
+    },
+    {
+      "tag": "gpu_normalize",
+      "train_img_s": 796.2686595802409,
+      "infer_img_s": 7659.75080579704,
+      "train_speedup": 0.8942457358648735,
+      "infer_speedup": 3.4211357804649447,
+      "loss_tail_mean": 1.8506832885742188,
+      "agreement": 0.998
+    },
+    {
+      "tag": "train_batch32",
+      "train_img_s": 1096.7179071563294,
+      "infer_img_s": 7287.023087381705,
+      "train_speedup": 1.231663836221054,
+      "infer_speedup": 3.2546614177641757,
+      "loss_tail_mean": 1.6972903448437888,
+      "agreement": 0.9995
+    }
+  ],
+  "pending_student_work": [
+    "submission/s1/OPTIMISE.md",
+    "report/individual/2A202603713_LeGiaHung.md",
+    "verify AI-assisted code and explain measurements in TA oral check"
+  ]
+}
+CP1_CP2_TECHNICAL_VERIFICATION_OK
