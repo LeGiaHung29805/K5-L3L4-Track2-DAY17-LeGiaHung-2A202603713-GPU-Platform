@@ -1,0 +1,43 @@
+{
+  "source_log": "data/driver57270/installation-logs/LOG.setup.exe.log",
+  "source_log_sha256": "12383f8e53e5ca3c60187edee0eaf0d0cc9f5890731b1039dd17d2614f591656",
+  "nvidia_log_excerpt": [
+    {
+      "source_line": 6919,
+      "text": "     54.394 |    ERROR: [NVI2.NVServiceAction] 665@CNVServiceAction::InvokeAction : COM error: Exception {0x80070424 - The specified service does not exist as an installed service.; GetLastError()}. "
+    },
+    {
+      "source_line": 11341,
+      "text": "    129.987 |    ERROR: [DisplayDriver.DisplayDriverExtSite] 1689@CDisplayDriverExtSite::CustomInstallPhase : COM error: Exception {0x80070005 - Access is denied.; File: NVProcess.cpp; Line: 517; WinAPI}. "
+    },
+    {
+      "source_line": 11342,
+      "text": "    129.987 |    ERROR: [NVI2.NVCustomPhase] 239@CNVCustomPhase::InvokePhase : COM error: Exception {0x80070005 - Access is denied.; File: nvcustomphase.cpp; Line: 225}. "
+    },
+    {
+      "source_line": 11531,
+      "text": "    130.019 |  WARNING: [DisplayDriver.DisplayDriverExtSite] 1861@CDisplayDriverExtSite::AfterInstallPackage : CPL install skipped. "
+    },
+    {
+      "source_line": 11541,
+      "text": "    130.069 |    ERROR: [DisplayDriver.DisplayDriverExtSite] 1801@CDisplayDriverExtSite::AfterInstall : COM error: Exception {0x80070005 - Access is denied.; File: Registry.cpp; Line: 1585}. "
+    },
+    {
+      "source_line": 11542,
+      "text": "    130.069 |    ERROR: [NVI2.NVInstaller] 4072@CNVInstaller::InternalPostInstall : Error:  -2147024891. "
+    },
+    {
+      "source_line": 11543,
+      "text": "    130.069 |    ERROR: [NVI2.InstallThread] 54@CInstallThread::ThreadProc : Install failed - Exception {0x80070005 - Access is denied.; File: performinstall.cpp; Line: 4125} - going to fail state. "
+    }
+  ],
+  "wrapper_failure": {
+    "state": "failed",
+    "completed_utc": "2026-12-01T17:12:29.7755732Z",
+    "message": "The process cannot access the file 'E:\\Lab_VinUni\\Track2_Day17\\data\\driver57270\\installation-logs\\LOG.NVDisplay.Container.exe.log' because it is being used by another process."
+  },
+  "runner_sha256": "8152b25b6befd6b9eaf2c4ff44df8ec059ad8d9d5b9fdb91fd491f02f6a4fe3e",
+  "installer_exit_code": null,
+  "exit_code_note": "Not persisted before wrapper log-hashing error; do not invent a process exit code. Native NVIDIA log reports post-install registry failure.",
+  "next_method": "Microsoft PnPUtil with signed INF; no registry permission changes or forced reboot"
+}

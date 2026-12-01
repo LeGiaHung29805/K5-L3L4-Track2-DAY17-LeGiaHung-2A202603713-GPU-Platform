@@ -83,7 +83,23 @@ YOLOX, ONNX CUDA, Gloo, Python 3.14t and a verification ladder were executed.
 Keep their raw results immutable; reproduce into LAB_BONUS_RESULTS under data/.
 The NVIDIA572.70 historical SetupAPI install succeeded on2025-04-18. Publish only
 the narrow redacted excerpt and hashes, never the full Windows device log.
-This proves historical installation, not who initiated it; do not claim a new
-driver installation or guaranteed +1 self-install acceptance. The project CUDA
+This proves historical installation, not who initiated it. Before the current
+installation follow-up there was no new driver-install evidence. Do not guarantee
+official +1 acceptance or misstate the historical event as the current event. The project CUDA
 PyTorch wheel was reinstalled with no dependency/version changes and verified.
 All core measurements, predictions, FROZEN and grading infrastructure stay intact.
+
+## Current installation follow-up
+
+A subsequent explicit request authorized completing driver/CUDA/PyTorch bonus
+installation evidence. A signed official572.70 NVIDIA package was downloaded,
+verified, extracted and preflighted. An elevated NVIDIA installer executed;
+Windows SetupAPI records current-session device-install SUCCESS, but NVIDIA's
+post-install registry/CPL phase failed. Preserve both facts and all errors.
+The old helper lost its process exit code while hashing an active log; keep null,
+not a fabricated0. PnPUtil then returned259/up-to-date, not a new installation.
+The PnP receipt is public with PCI instance redacted; original bytes remain private
+in data/. New direct-CUDA/cuDNN/backward checks pass. Installation closure for the
+technical +1 uses the authoritative current-session Windows device-stage success
+and post-install GPU checks. Do not claim full NVIDIA-suite success or official
++10 awarded. All original raw measurements and prediction history stay immutable.

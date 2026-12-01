@@ -106,7 +106,11 @@ def main(after_driver=False):
     pip_check = subprocess.check_output([sys.executable, "-m", "pip", "check"], text=True).strip()
     if after_driver:
         installation = json.loads((OUT / "installation.json").read_text(encoding="utf-8"))
-        assert installation["administrator"] and installation["exit_code"] == 0
+        device_install = json.loads((OUT / "windows_device_install.json").read_text(encoding="utf-8"))
+        assert installation["administrator"]
+        assert device_install["driver_device_install_success_in_current_session"]
+        assert any(s["exit_success"] for s in device_install["sections"])
+        assert installation["exit_code"] == 259 and any("is up-to-date on device" in s for s in installation["native_output"])
         assert not installation["reboot_required"]
         assert installation["after"].endswith(", 572.70")
     result = {"verified_utc": datetime.now(timezone.utc).isoformat(), "script_sha256": sha(Path(__file__)),

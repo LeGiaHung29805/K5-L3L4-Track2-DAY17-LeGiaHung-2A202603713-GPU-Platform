@@ -1,0 +1,45 @@
+{
+  "started_utc": "2026-12-01T17:15:22.8931103Z",
+  "completed_utc": "2026-12-01T17:15:24.7835532Z",
+  "runner_sha256": "2fe4660efbac90b1696032bb3e13478770ab7e8549b0f570f5dda2abf3b60e77",
+  "method": "windows_pnputil",
+  "administrator": true,
+  "command": [
+    "pnputil.exe",
+    "/add-driver",
+    "data/driver57270/extracted/Display.Driver/nvaci.inf",
+    "/install"
+  ],
+  "official_installer_sha256": "fd81090a6dfe9dfe44e6862f0e29688319e25d62f4d9220a71c2335fd7b708da",
+  "payload_inf_sha256": "882faf6c1265f7347b3bfb30b40f4b73f4346a1dbfb559c1f9489833a2bf43fc",
+  "driver_inf_signature": "Valid",
+  "exit_code": 259,
+  "reboot_required": false,
+  "automatic_reboot_requested": false,
+  "before": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 572.70",
+  "native_output": [
+    "Microsoft PnP Utility",
+    "",
+    "Adding driver package:  nvaci.inf",
+    "Driver package added successfully. (Already exists in the system)",
+    "Published Name:         oem24.inf",
+    "Driver package is up-to-date on device: [DEVICE_INSTANCE_REDACTED]",
+    "",
+    "Total driver packages:  1",
+    "Added driver packages:  0"
+  ],
+  "after": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 572.70",
+  "prior_nvidia_wrapper_attempt": "results/bonus/driver_setup/nvidia_attempt1.json",
+  "installed_product_after": [
+    {
+      "DisplayName": "NVIDIA Graphics Driver 572.70",
+      "DisplayVersion": "572.70",
+      "InstallDate": "20261202"
+    }
+  ],
+  "privacy": {
+    "raw_receipt_path": "data/driver57270/installation-raw.json",
+    "raw_receipt_sha256": "6c0d10e90a7f69601b4d05029df1edc8cd577852ec9f661441f6522df31faf69",
+    "scope": "PCI device instance redacted in public view; numeric exit code and other native output unchanged"
+  }
+}

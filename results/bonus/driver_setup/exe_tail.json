@@ -1,0 +1,11 @@
+{
+  "package_sha256": "fd81090a6dfe9dfe44e6862f0e29688319e25d62f4d9220a71c2335fd7b708da",
+  "authenticode_status": "Valid",
+  "archive_offset": 1037509,
+  "archive_bytes": 843989610,
+  "pe_certificate_offset": 845027120,
+  "pe_certificate_bytes": 9760,
+  "padding_bytes": 1,
+  "trailing_warning_matches_pe_signature_table": true,
+  "script_sha256": "87c4656fe3e07032fe3cc4f3082174b8a60c1c62258b5599ecaa491568157438"
+}

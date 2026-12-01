@@ -18,8 +18,8 @@ Các commit sau mốc đó bổ sung hồ sơ và bonus local; giữ nguyên s�
 ## Bonus local
 
 [Hồ sơ bonus](bonus/README.md): YOLOX setup/tối ưu/ONNX CUDA, Gloo all-reduce
-và Python3.14t có số đo, tương ứng9điểm để xét; mục+1 driver có log cài đặt lịch sử
-và ladder sau cài wheel local, cần TA xác nhận tiêu chí tự cài.
+và Python3.14t có số đo và hồ sơ cài đặt mới, đề nghị xét tối đa+10. Windows device-install
+đạt SUCCESS, CUDA/PyTorch sau cài đạt; lỗi hậu kỳ NVIDIA được ghi đầy đủ.
 
 ## Tự kiểm và rubric
 

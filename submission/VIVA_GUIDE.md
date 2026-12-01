@@ -50,4 +50,4 @@ Nguồn: [hồ sơ bonus](bonus/README.md), [YOLOX](yolox/RESULTS.md),
 | Một ảnh đúng có chứng minh giữ chất lượng detector không? | Chỉ chứng minh5detection ảnh mẫu khớp, minIoU≈0,999999 cho ONNX; chưa có COCOmAP. |
 | B trong ring lấy ở đâu? | Ping-pong độc lập:2S/medianRTT. Với16MiB,N=2: dự báo13,625ms, đo19,163ms; mô hình thiếu latency/reduction và tranh chấp CPU/RAM. |
 | 3,260× và2,948× khác gì? |3,260× so4threads GILbật/GILtắt;2,948× so tuần tự/4threads trong cùng GILtắt. Khác mẫu số; cùng executable/W1 và kết quả hash. |
-| Có cài driver hôm nay không? | Driver572.70 có log NVIDIAInstaller thành công18/04/2025. Hôm nay cài lại wheelCUDA/PyTorch và kiểm ladder; log cũ không chứng minh ai khởi tạo cài đặt. |
+| Có cài driver hôm nay không? | Có log lịch sử2025 và cài bổ sung mới: Windows device-install SUCCESS, CUDA/PyTorch sau cài đạt; NVIDIA suite lỗi registry/CPL, PnPUtil259/up-to-date. Chi tiết trong INSTALLATION. |

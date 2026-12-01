@@ -1,0 +1,61 @@
+{
+  "verified_utc": "2026-12-01T17:17:16.662415+00:00",
+  "script_sha256": "75dcc03694c22d96dd0c9a27c86e232890dcd0c6ce7724fabbb50451b29543f4",
+  "status": "PASS",
+  "windows_evidence": "results/bonus/driver_setup/windows_stack.json",
+  "historical_driver_evidence": "results/bonus/driver_install_evidence.json",
+  "pytorch_install_receipt": "results/bonus/local_install_receipt.json",
+  "signed_driver_inf_kernel_user_library_consistent": true,
+  "pytorch_wheel_sha256": "97e3bc87ea74367518b740d912a7f5259c25a3c8115bf5916abee1d53ff115a4",
+  "installed_cuda_files": [
+    {
+      "wheel_member": "torch/lib/cudart64_12.dll",
+      "bytes": 556544,
+      "sha256": "d954ca542b3b6bcf03cc2b798a7d00051501cf734ca751050e986af505cf9dad",
+      "matches_downloaded_wheel_record": true
+    },
+    {
+      "wheel_member": "torch/lib/cudnn64_9.dll",
+      "bytes": 266288,
+      "sha256": "9edbcdff73b0af070eb160b2ce66e59feca04aa017351d8eedcc5e8e149967d2",
+      "matches_downloaded_wheel_record": true
+    },
+    {
+      "wheel_member": "torch/lib/cublas64_12.dll",
+      "bytes": 104883712,
+      "sha256": "01d8172b25d8e2d2cb6a276e76e719f5908c6124f484c8c8ca310fbe7b6634f3",
+      "matches_downloaded_wheel_record": true
+    },
+    {
+      "wheel_member": "torch/lib/torch_cuda.dll",
+      "bytes": 1060440576,
+      "sha256": "3a82f80a952808cbca44fb75737ef7ce51bdcc912e4c502763f3fc7ca4ec6780",
+      "matches_downloaded_wheel_record": true
+    }
+  ],
+  "cuda_driver_api_max_version": 12080,
+  "cuda_runtime_api_version": 12060,
+  "runtime_direct_api": {
+    "cudaGetDeviceCount": 1,
+    "allocation_bytes": 4096,
+    "cudaMalloc_Memset_Synchronize_Memcpy_Free": "PASS",
+    "all_4096_bytes_verified": true
+  },
+  "torch": "2.14.1+cu126",
+  "torch_cuda_runtime": "12.6",
+  "cudnn_version": 91002,
+  "cudnn_convolution_abs_max": 3.814697265625e-06,
+  "backward_all_gradients_finite": true,
+  "optimizer_updated_weights": true,
+  "losses": [
+    0.25360551476478577,
+    0.24454307556152344,
+    0.23584452271461487,
+    0.22749380767345428,
+    0.2194756716489792
+  ],
+  "pip_check": "No broken requirements found.",
+  "driver_install_performed_in_this_run": true,
+  "new_driver_install_requires_windows_uac": true,
+  "official_bonus_score": null
+}

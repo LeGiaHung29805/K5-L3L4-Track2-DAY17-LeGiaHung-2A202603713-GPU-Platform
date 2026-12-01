@@ -28,8 +28,8 @@ Pipeline GPU, thực nghiệm song song trên CPU và thiết kế scale dịch 
 
 Nguồn: [score_public.json](results/score_public.json), [log grade](results/s3/run_grade.log)
 và [kiểm tra bổ sung](results/verification_cp5.json). Điểm J/seed ẩn chưa có kết quả;
-ngưỡng GPU của đề chưa hiệu chuẩn. Bonus có hồ sơ9điểm đo thực và mục+1 cài đặt
-để TA đối chiếu log lịch sử; xem trang bonus. Chưa có điểm chính thức.
+ngưỡng GPU của đề chưa hiệu chuẩn. Bonus đã có hồ sơ kỹ thuật đề nghị xét+10, gồm Windows device-install và ladder
+sau cài; lỗi hậu kỳ NVIDIA được nêu trong trang bonus. Chưa có điểm chính thức.
 
 ## Các checkpoint
 

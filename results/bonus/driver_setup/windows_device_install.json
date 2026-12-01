@@ -1,0 +1,120 @@
+{
+  "collected_utc": "2026-12-01T17:17:04.089682+00:00",
+  "session_started_utc": "2026-12-01T17:10:12.731553+00:00",
+  "source_file": "C:/Windows/INF/setupapi.dev.log",
+  "source_file_sha256": "000314f7dee98dee149eed4969e79ff3df537dbc08ca2913700d1af108798ad0",
+  "script_sha256": "8aed541bd50f24d50fcacce31d5baaa24c111e56c5c87fdb47adc5501e4871e8",
+  "sections": [
+    {
+      "section_start_local": "2026/12/02 00:11:38.749",
+      "section_sha256_utf8": "80bace1f7e2ef341e6cda54698368c55d9b448c705c3609500cff871d5471cdc",
+      "exit_success": false,
+      "excerpt": [
+        {
+          "source_line": 51267,
+          "text": ">>>  [SetupUninstallOEMInf - oem24.inf]"
+        },
+        {
+          "source_line": 51268,
+          "text": ">>>  Section start 2026/12/02 00:11:38.749"
+        },
+        {
+          "source_line": 51269,
+          "text": "      cmd: \"E:\\Lab_VinUni\\Track2_Day17\\data\\driver57270\\extracted\\setup.exe\" -s -n Display.Driver -log:E:\\Lab_VinUni\\Track2_Day17\\data\\driver57270\\installation-logs -loglevel:6"
+        },
+        {
+          "source_line": 51283,
+          "text": "<<<  Section end 2026/12/02 00:11:39.118"
+        },
+        {
+          "source_line": 51284,
+          "text": "<<<  [Exit status: FAILURE(0xe000023d)]"
+        }
+      ]
+    },
+    {
+      "section_start_local": "2026/12/02 00:11:54.871",
+      "section_sha256_utf8": "fb4002678df0ad1eb44568bc679060ace11b46615b2bb71689085ea65db71688",
+      "exit_success": true,
+      "excerpt": [
+        {
+          "source_line": 51287,
+          "text": ">>>  [Device Install (DiInstallDevice) - [DEVICE_INSTANCE_REDACTED]]"
+        },
+        {
+          "source_line": 51288,
+          "text": ">>>  Section start 2026/12/02 00:11:54.871"
+        },
+        {
+          "source_line": 51289,
+          "text": "      cmd: C:\\WINDOWS\\system32\\RunDll32.EXE \"C:\\Program Files\\NVIDIA Corporation\\Installer2\\CoreTemp.{CF26415D-CF47-4FA2-B0FB-80C618534A86}\\NVPrxy64.DLL\",Proxy {36FD91A5-C1F2-4050-AD65-F23B83E147D5} false"
+        },
+        {
+          "source_line": 51292,
+          "text": "     ndv: Driver package 'C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\nvaci.inf_amd64_ae989a4c83be7ee1\\nvaci.inf' is already imported."
+        },
+        {
+          "source_line": 51294,
+          "text": "     sto:      Driver package already imported as 'oem24.inf'."
+        },
+        {
+          "source_line": 51595,
+          "text": "     dvi:                          {Install DEVICE exit (0x00000000)}"
+        },
+        {
+          "source_line": 51619,
+          "text": "     dvi:                          Install Device: Configuring device class. 00:12:22.665"
+        },
+        {
+          "source_line": 51620,
+          "text": "     dvi:                          Install Device: Configuring device class completed. 00:12:22.667"
+        },
+        {
+          "source_line": 51633,
+          "text": "     dvi:           {Install Device - exit(0x00000000)} 00:12:24.464"
+        },
+        {
+          "source_line": 51636,
+          "text": "<<<  Section end 2026/12/02 00:12:24.482"
+        },
+        {
+          "source_line": 51637,
+          "text": "<<<  [Exit status: SUCCESS]"
+        }
+      ]
+    },
+    {
+      "section_start_local": "2026/12/02 00:15:24.285",
+      "section_sha256_utf8": "31d2523df37ac32be1982e6146c8e4b7e1061948c29231d21bdc71b673ba039d",
+      "exit_success": false,
+      "excerpt": [
+        {
+          "source_line": 51640,
+          "text": ">>>  [Driver Install (DrvSetupInstallDriver) - E:\\Lab_VinUni\\Track2_Day17\\data\\driver57270\\extracted\\Display.Driver\\nvaci.inf]"
+        },
+        {
+          "source_line": 51641,
+          "text": ">>>  Section start 2026/12/02 00:15:24.285"
+        },
+        {
+          "source_line": 51642,
+          "text": "      cmd: \"C:\\Windows\\system32\\pnputil.exe\" /add-driver E:\\Lab_VinUni\\Track2_Day17\\data\\driver57270\\extracted\\Display.Driver\\nvaci.inf /install"
+        },
+        {
+          "source_line": 51645,
+          "text": "     dvs:      Driver package already imported as 'oem24.inf'."
+        },
+        {
+          "source_line": 51670,
+          "text": "<<<  Section end 2026/12/02 00:15:24.778"
+        },
+        {
+          "source_line": 51671,
+          "text": "<<<  [Exit status: FAILURE(0x00000103)]"
+        }
+      ]
+    }
+  ],
+  "driver_device_install_success_in_current_session": true,
+  "scope": "Windows device-install stage success is distinct from NVIDIA post-install registry/CPL failure and PnPUtil no-op; preserve all matching sections"
+}

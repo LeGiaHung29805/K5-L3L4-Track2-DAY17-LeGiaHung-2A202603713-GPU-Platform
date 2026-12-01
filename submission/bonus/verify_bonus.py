@@ -141,13 +141,20 @@ def main():
     assert len(smoke_files["yolox/benchmark_pytorch.json"]["runs"]) == 6
     assert smoke_files["bonus/python314t_comparison.json"]["same_workload_results"]
     assert all(r["all_elements_verified"] for r in smoke_files["bonus/gloo.json"]["comparisons"])
+    installation_complete = False
+    if (ROOT / "results/bonus/driver_setup/stack_audit.json").exists():
+        from submission.bonus.verify_install_closure import main as check_install
+        check_install()
+        installation_complete = read("results/bonus/driver_setup/closure.json")["installation_evidence_complete"]
     result = {"created_utc": datetime.now(timezone.utc).isoformat(), "status": "PASS",
               "script_sha256": sha("submission/bonus/verify_bonus.py"), "code_provenance": provenance,
               "frozen_files": len(frozen), "protected_core_json_unchanged": len(protected),
               "core_code_unchanged_since": "b94893d", "predictions_unchanged_since": "ef7f6d2",
               "real_cuda_ort_nodes": actual["CUDAExecutionProvider"], "gloo_world_size": 2,
               "gil_states_verified": True, "final_code_reproduction_smoke_pass": True,
-              "technical_evidence_points": 9, "historical_driver_self_install_acceptance": "unverified; TA decision",
+              "technical_evidence_points": 10 if installation_complete else 9,
+              "installation_evidence_complete": installation_complete,
+              "historical_driver_self_install_acceptance": "Current-session Windows device-install proof added; official scoring is a TA decision" if installation_complete else "unverified; TA decision",
               "official_bonus_score": None}
     (ROOT / "results/bonus/verification.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))

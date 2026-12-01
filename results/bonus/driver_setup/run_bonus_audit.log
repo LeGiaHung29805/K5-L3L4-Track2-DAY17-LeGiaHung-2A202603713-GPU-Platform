@@ -1,0 +1,54 @@
+{
+  "checked_utc": "2026-12-01T17:22:28.684594+00:00",
+  "status": "COMPLETE",
+  "installation_evidence_complete": true,
+  "signed_existing_driver_and_runtime_ladder": "PASS",
+  "technical_bonus_evidence_points": 10,
+  "historical_driver_installation": "Successful NVIDIA installer on 2025-04-18; before this task",
+  "current_device_install_stage": "Windows SetupAPI SUCCESS in current session; full excerpt retains surrounding failures",
+  "nvidia_suite_post_install": "Registry/CPL step failed; original native error preserved in nvidia_attempt1.json",
+  "pnputil_native_exit_code": 259,
+  "remaining": [],
+  "official_bonus_score": null,
+  "script_sha256": "e5b788865f06a33ca6b37ed55d74ade9b30e5a37360d78084362030a64b26575"
+}
+{
+  "created_utc": "2026-12-01T17:22:28.691628+00:00",
+  "status": "PASS",
+  "script_sha256": "4f5a17318cda1b48bddcd7cfc75cc9ac6e466e2e749a0434a73332e3d11544c4",
+  "code_provenance": {
+    "pytorch": [
+      "submission/yolox/code_snapshots/benchmark_initial.py"
+    ],
+    "onnx": [
+      "submission/yolox/code_snapshots/benchmark_onnx_measured.py"
+    ],
+    "gloo": [
+      "submission/bonus/code_snapshots/gloo_measured.py"
+    ],
+    "free_threading": [
+      "submission/bonus/code_snapshots/free_threading_measured.py"
+    ],
+    "ladder": [
+      "submission/bonus/code_snapshots/verification_ladder_initial.py"
+    ],
+    "ladder_after_install": [
+      "submission/bonus/verification_ladder.py"
+    ],
+    "driver": [
+      "submission/bonus/code_snapshots/collect_driver_measured.py"
+    ]
+  },
+  "frozen_files": 15,
+  "protected_core_json_unchanged": 30,
+  "core_code_unchanged_since": "b94893d",
+  "predictions_unchanged_since": "ef7f6d2",
+  "real_cuda_ort_nodes": 213,
+  "gloo_world_size": 2,
+  "gil_states_verified": true,
+  "final_code_reproduction_smoke_pass": true,
+  "technical_evidence_points": 10,
+  "installation_evidence_complete": true,
+  "historical_driver_self_install_acceptance": "Current-session Windows device-install proof added; official scoring is a TA decision",
+  "official_bonus_score": null
+}

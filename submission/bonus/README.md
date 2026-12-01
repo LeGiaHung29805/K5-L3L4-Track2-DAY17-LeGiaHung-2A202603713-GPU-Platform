@@ -10,18 +10,17 @@ Các lượt đo chạy trên laptop local của hồ sơ CP1–CP5; không dùn
 | ONNX chạy GPU và so output | +2 | [ONNX JSON](../../results/yolox/benchmark_onnx.json), placement profile và allclose |
 | Gloo so công thức ring | +2 | [Phân tích](RESULTS.md), ping-pong B độc lập, mọi rank/tensor đúng |
 | Python3.14t so sánh | +1 | [Phân tích](RESULTS.md), cùng binary/workload, GIL1/0, threads1/2/4 |
-| Driver/CUDA/PyTorch và ladder | +1 cần TA đối chiếu | Log cài driver18/04/2025, cài wheel local hôm nay, [ladder](../../results/bonus/verification_ladder_after_install.json); log không chứng minh danh tính người cài |
+| Driver/CUDA/PyTorch và ladder | +1 đề nghị xét | [INSTALLATION](INSTALLATION.md): Windows device-install SUCCESS lượt mới, ký số/hash, CUDA/PyTorch sau cài đạt; lỗi wrapper được giữ |
 
-Có bằng chứng đo cho **9điểm**, và hồ sơ kỹ thuật để xét thêm1điểm cài đặt.
-Không cộng tự động thành10; điểm bonus và điều kiện tác giả do TA xác nhận.
+Đã hoàn tất **hồ sơ kỹ thuật đề nghị xét +10**: YOLOX6 + Gloo2 +3.14t1 + cài đặt1.
+[Closure](../../results/bonus/driver_setup/closure.json) COMPLETE; điểm chính thức và điều kiện tác giả do TA xác nhận.
 Phần D chính67/67 ước tính giữ riêng. [PLAN](PLAN.md) được commit trước lượt đo.
 
-## Hồ sơ cài đặt bổ sung
+## Hồ sơ cài đặt
 
-[INSTALLATION.md](INSTALLATION.md) tập hợp CIM/registry/chữ ký driver, checksum
-DLL theo wheel gốc, CUDA API trực tiếp và bộ cài cùng phiên bản có preflight.
-[closure.json](../../results/bonus/driver_setup/closure.json) chỉ chuyển COMPLETE
-khi có receipt Administrator và audit GPU sau cài.
+[INSTALLATION](INSTALLATION.md) ghi từng tầng và lỗi thực tế. Windows device-install
+đạt SUCCESS; NVIDIA suite lỗi hậu kỳ registry/CPL. PnPUtil259 là up-to-date, không
+được tính thành một lượt cài mới. CUDA/PyTorch sau cài được kiểm độc lập.
 
 ## Chạy lại
 

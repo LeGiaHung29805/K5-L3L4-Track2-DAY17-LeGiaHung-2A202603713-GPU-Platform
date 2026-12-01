@@ -12,7 +12,7 @@ function Write-TaskJson($taskPath, $taskObject) {
 }
 
 try {
-    if (Test-Path -LiteralPath $taskReceiptPath) { throw 'Installation receipt already exists; refusing to overwrite it.' }
+    if ((Test-Path -LiteralPath $taskReceiptPath) -and -not $CheckOnly) { throw 'Installation receipt already exists; refusing to overwrite it.' }
     $taskPrepared = Get-Content -LiteralPath (Join-Path $taskEvidence 'preparation.json') -Raw | ConvertFrom-Json
     $taskExtracted = Get-Content -LiteralPath (Join-Path $taskEvidence 'extraction.json') -Raw | ConvertFrom-Json
     $taskSetup = Join-Path $taskRoot $taskExtracted.setup_path
@@ -41,13 +41,21 @@ try {
     # Install only Display.Driver. -n prevents an automatic reboot. No clean/uninstall option.
     $taskProcess = Start-Process -FilePath $taskSetup -ArgumentList $taskArguments -WorkingDirectory (Split-Path -Parent $taskSetup) -WindowStyle Hidden -Wait -PassThru
     $taskCode = $taskProcess.ExitCode
+    Write-TaskJson (Join-Path $taskEvidence 'nvidia_native_exit.json') ([ordered]@{
+        started_utc=$taskStarted; completed_utc=[DateTime]::UtcNow.ToString('o'); exit_code=$taskCode;
+        administrator=$taskAdmin; runner_sha256=(Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    })
     $taskAfter = (& nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | Out-String).Trim()
     $taskProduct = @(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue |
         Where-Object { $_.DisplayName -like 'NVIDIA Graphics*' } | ForEach-Object {
             [ordered]@{ DisplayName=$_.DisplayName; DisplayVersion=$_.DisplayVersion; InstallDate=$_.InstallDate }
         })
     $taskLogs = @(Get-ChildItem -LiteralPath $taskPrivateLog -File -Recurse | Where-Object { $_.Name -ne 'status.json' } | ForEach-Object {
-        [ordered]@{ path=$_.FullName.Substring($taskRoot.Length + 1).Replace('\','/'); bytes=$_.Length; sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+        $taskLogHash = $null
+        $taskHashStatus = 'complete'
+        try { $taskLogHash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+        catch { $taskHashStatus = 'active_or_unreadable; hash omitted' }
+        [ordered]@{ path=$_.FullName.Substring($taskRoot.Length + 1).Replace('\','/'); bytes=$_.Length; sha256=$taskLogHash; hash_status=$taskHashStatus }
     })
     $taskReceipt = [ordered]@{
         started_utc=$taskStarted

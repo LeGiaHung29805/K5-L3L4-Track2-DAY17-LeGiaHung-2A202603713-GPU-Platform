@@ -73,30 +73,15 @@ extension không hỗ trợ có thể bật lại GIL; vì vậy phải kiểm t
 hướng dẫn cài bản free-threaded. Lỗi alias junction khi dò executable lần đầu
 được lưu [log](../../results/bonus/run_python314t_attempt1.log); sửa bằng resolve/deduplicate.
 
-## Driver → CUDA runtime → PyTorch — hồ sơ +1 cần đối chiếu lịch sử
+## Driver → CUDA runtime → PyTorch — hồ sơ đề nghị +1
 
-[driver_install_evidence.json](../../results/bonus/driver_install_evidence.json)
-trích log Windows `setupapi.dev.20250418_202233.log`, dòng40159–40984:
-NVIDIA Installer nhập nvaci.inf cho RTX3050Ti, phiên bản32.0.15.7270=572.70,
-Section start18/04/2025 20:21:50.418, end20:22:33.697, **Exit statusSUCCESS**.
-Đối chiếu thêm cachedINF DriverVer03/03/2025 và driver hiện tại từ nvidia-smi.
-Hash log nguồn, hash block, số dòng và quy tắc che device-instance được lưu;
-không công bố toàn bộ log Windows.
+[INSTALLATION](INSTALLATION.md) tập hợp bộ cài NVIDIA ký số,1.031hash payload,
+CIM/registry/INF, đối chiếu DLL theo wheel gốc và CUDA API trực tiếp.
+[Windows device-install](../../results/bonus/driver_setup/windows_device_install.json)
+ghi SUCCESS trong lượt cài hiện tại, giải quyết khoảng trống chỉ có log2025.
+[Audit sau cài](../../results/bonus/driver_setup/stack_audit_after_driver.json) đạt.
 
-Ngày01/12/2026, wheel PyTorch2.14.1+cu126 được cài lại trong .venv bằng pip
-`--force-reinstall --no-deps --no-index`; không thay phiên bản dependency.
-[Log pip](../../results/bonus/install_pytorch_cuda.log) và
-[biên nhận wheel/hash](../../results/bonus/local_install_receipt.json) xác nhận
-CUDA12.6 runtime/cuDNN9 đi cùng wheel. Đây là runtime, không phải bộ toolkit/nvcc.
-[Hướng dẫn của đề](../../guide/index.html) cũng phân biệt runtime đi kèm wheel với toolkit.
-
-Ladder sau cài: [JSON](../../results/bonus/verification_ladder_after_install.json),
-[log](../../results/bonus/run_verification_ladder_after_install.log): nvidia-smi,
-cuInit/cuDriverGetVersion, torch.cuda, matmul/conv CPU↔GPU đúng tolerance,
-backward hữu hạn, optimizer cập nhật weights và loss0.38139→0.31877.
-YOLOX và ONNX CUDA cũng được smoke-test lại sau cài.
-
-Log lịch sử chứng minh driver được cài trên máy, **không xác minh ai bấm cài**.
-Không ghi đã cài driver mới hôm nay. Hồ sơ đủ9điểm ở ba nhóm trên; +1tự cài
-được trình riêng để TA đối chiếu lịch sử/điều kiện, chưa tự nhận chắc chắn.
-Không cần cài lại driver hệ thống chỉ để tạo ảnh chụp mới.
+Lỗi registry/CPL hậu kỳ của NVIDIA được giữ nguyên. PnPUtil sau đó trả259 và báo
+up-to-date; không đổi mã đó thành0 hoặc ghi cả bộ cài NVIDIA thành công.
+Nguồn cài driver là log Windows device stage, tách khỏi trạng thái wrapper.
+Chi tiết và mọi lỗi nằm trong INSTALLATION; điểm chính thức cần TA xác nhận.

@@ -347,12 +347,39 @@ Log native ORT trên Windows có đoạnUTF16 đan với outputPythonUTF8; raw l
 giữ nguyên. JSON kết quả UTF8 dùng để đọc số; không sửa log để xóa cảnh báo.
 Weights/source/ONNX/Python tải về đều ở data/ đã ignore, không nằm trong repo public.
 """)
+    closure_path = ROOT / "results/bonus/driver_setup/closure.json"
+    closure = json.loads(closure_path.read_text()) if closure_path.exists() else {}
+    if closure.get("installation_evidence_complete"):
+        path = ROOT / "submission/bonus/RESULTS.md"
+        text = path.read_text(encoding="utf-8").split("## Driver → CUDA runtime → PyTorch")[0]
+        text += """## Driver → CUDA runtime → PyTorch — hồ sơ đề nghị +1
+
+[INSTALLATION](INSTALLATION.md) tập hợp bộ cài NVIDIA ký số,1.031hash payload,
+CIM/registry/INF, đối chiếu DLL theo wheel gốc và CUDA API trực tiếp.
+[Windows device-install](../../results/bonus/driver_setup/windows_device_install.json)
+ghi SUCCESS trong lượt cài hiện tại, giải quyết khoảng trống chỉ có log2025.
+[Audit sau cài](../../results/bonus/driver_setup/stack_audit_after_driver.json) đạt.
+
+Lỗi registry/CPL hậu kỳ của NVIDIA được giữ nguyên. PnPUtil sau đó trả259 và báo
+up-to-date; không đổi mã đó thành0 hoặc ghi cả bộ cài NVIDIA thành công.
+Nguồn cài driver là log Windows device stage, tách khỏi trạng thái wrapper.
+Chi tiết và mọi lỗi nằm trong INSTALLATION; điểm chính thức cần TA xác nhận.
+"""
+        write("submission/bonus/RESULTS.md", text)
+        path = ROOT / "submission/bonus/README.md"
+        text = path.read_text(encoding="utf-8")
+        text = text.replace("+1 cần TA đối chiếu", "+1 đề nghị xét")
+        text = text.replace("Log cài driver18/04/2025, cài wheel local hôm nay, [ladder](../../results/bonus/verification_ladder_after_install.json); log không chứng minh danh tính người cài", "[INSTALLATION](INSTALLATION.md): Windows device-install SUCCESS lượt mới, ký số/hash, CUDA/PyTorch sau cài đạt; lỗi wrapper được giữ")
+        text = text.replace("Có bằng chứng đo cho **9điểm**, và hồ sơ kỹ thuật để xét thêm1điểm cài đặt.\nKhông cộng tự động thành10; điểm bonus và điều kiện tác giả do TA xác nhận.", "Đã hoàn tất **hồ sơ kỹ thuật đề nghị xét +10**: YOLOX6 + Gloo2 +3.14t1 + cài đặt1.\n[Closure](../../results/bonus/driver_setup/closure.json) COMPLETE; điểm chính thức và điều kiện tác giả do TA xác nhận.")
+        text = text.replace("## Chạy lại", "## Hồ sơ cài đặt\n\n[INSTALLATION](INSTALLATION.md) ghi từng tầng và lỗi thực tế. Windows device-install\nđạt SUCCESS; NVIDIA suite lỗi hậu kỳ registry/CPL. PnPUtil259 là up-to-date, không\nđược tính thành một lượt cài mới. CUDA/PyTorch sau cài được kiểm độc lập.\n\n## Chạy lại")
+        write("submission/bonus/README.md", text)
     summary = {"created_utc": datetime.now(timezone.utc).isoformat(),
                "pytorch_best_tag": best["tag"], "pytorch_best_images_s": best["images_per_s"],
                "pytorch_speedup": best["images_per_s"] / baseline["images_per_s"],
                "onnx_images_s": ort["images_per_s"],
                "free_threaded_4_vs_gil_4": comparison["free_vs_gil_enabled_speedup_by_threads"]["4"],
-               "technical_evidence_points": 9, "additional_historical_driver_point": "TA verification required",
+               "technical_evidence_points": 10 if closure.get("installation_evidence_complete") else 9,
+               "installation_closure": closure.get("status", "not available"),
                "official_bonus_score": None}
     write("results/bonus/summary.json", json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
