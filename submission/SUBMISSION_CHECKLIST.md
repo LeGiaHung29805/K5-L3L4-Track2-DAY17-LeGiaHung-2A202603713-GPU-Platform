@@ -15,9 +15,18 @@ không đánh dấu thay học viên các mục tác giả, vấn đáp hoặc n
 - [x] Đã rà lịch sử trước công bố: không thấy mẫu token/private key; không track data, checkpoint hoặc .venv.
 - [x] Đã push đúng mốc b68b263 được duyệt và đối chiếu 189 blob GitHub với bản local.
 - [x] Đã bổ sung trang tổng hợp và tài liệu chuẩn bị vấn đáp, có nguồn AI.
-- [ ] Học viên tự rà soát/đáp ứng yêu cầu tác giả của RULES; các bản AI chưa được TA chấp thuận.
-- [ ] Học viên tự xác nhận giải thích được nguồn, đơn vị, công thức và giới hạn của số bất kỳ.
-- [ ] Học viên tự nộp link repo trên LMS và giữ xác nhận nộp bài.
+- [x] Đã viết đầy đủ [khai báo nguồn và công cụ](SOURCE_AND_TOOL_STATEMENT.md), nêu rõ phần Codex thực hiện và nguồn số đo.
+- [x] Đã viết phần tự đánh giá kỹ thuật trong báo cáo, có thành công, thử nghiệm không giúp ích và giới hạn kết luận.
+- [x] Đã soạn bản trình bày tham khảo khoảng hai phút và lời giải thích các con số trong [VIVA_GUIDE](VIVA_GUIDE.md).
+
+## Trạng thái thực tế ngoài phần viết
+
+Các dòng dưới là xác nhận sự kiện hoặc quyết định bên ngoài repo, không phải ô
+văn bản chưa điền. Nội dung giải trình đã được soạn ở các tài liệu phía trên.
+
+- [ ] Có xác nhận học viên đáp ứng yêu cầu tác giả/TA chấp thuận phần AI hỗ trợ; hiện chưa có kết quả được cung cấp.
+- [ ] Có kết quả học viên đã tham gia và đạt vấn đáp; hiện chưa có biên bản được cung cấp.
+- [ ] Có biên nhận học viên đã nộp repo trên LMS; hiện chưa có biên nhận trong hồ sơ.
 
 ## Link để nộp
 

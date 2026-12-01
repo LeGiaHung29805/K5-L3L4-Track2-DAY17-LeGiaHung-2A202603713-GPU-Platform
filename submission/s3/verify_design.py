@@ -135,7 +135,8 @@ def main():
 
     links = 0
     for relative in ("submission/s3/DESIGN.md", "submission/s3/RUBRIC_REVIEW.md", "report/individual/2A202603713_LeGiaHung.md",
-                     "README.md", "submission/README.md", "submission/SUBMISSION_CHECKLIST.md", "submission/VIVA_GUIDE.md"):
+                     "README.md", "submission/README.md", "submission/SUBMISSION_CHECKLIST.md", "submission/VIVA_GUIDE.md",
+                     "submission/SOURCE_AND_TOOL_STATEMENT.md", "report/individual/README.md"):
         path = ROOT / relative
         text = path.read_text(encoding="utf-8")
         assert "@@" not in text

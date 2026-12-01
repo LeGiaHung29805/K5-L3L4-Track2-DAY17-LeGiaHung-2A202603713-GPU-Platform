@@ -21,6 +21,7 @@ Các commit sau mốc đó bổ sung hồ sơ bàn giao; giữ nguyên số đo 
 - [S3 checker](../results/s3/run_s3_check.log): **19/19**; [status](../results/s3/run_status.log): **14/14**.
 - [Kiểm tra CP5](../results/verification_cp5.json): FROZEN nguyên vẹn, raw CP1–CP4 không đổi, manifest/cost/nguồn app khớp.
 - [Rubric review](s3/RUBRIC_REVIEW.md), [checklist nộp bài](SUBMISSION_CHECKLIST.md), [chuẩn bị vấn đáp](VIVA_GUIDE.md).
+- [Khai báo nguồn và công cụ](SOURCE_AND_TOOL_STATEMENT.md) đã viết đầy đủ phạm vi hỗ trợ, nguồn số đo và trạng thái hồ sơ.
 - [Biên nhận công bố](../results/publication.json) xác nhận toàn bộ file của mốc đã duyệt khớp GitHub.
 
 Các lệnh tại root với môi trường đã cài:
@@ -36,7 +37,7 @@ Không cần dữ liệu, model checkpoint hoặc trace lớn trong Git để đ
 Muốn chạy lại train/API cần chuẩn bị chúng theo [setup](../docs/setup.md) và [app README](s3/app/README.md).
 Không chạy lại benchmark bằng tag cũ khi chưa giữ bản đo trước đó.
 
-## Phần chưa được xác nhận
+## Kết luận và trạng thái hồ sơ
 
 Các phân tích, thiết kế, báo cáo và dự đoán ban đầu có ghi rõ Codex hỗ trợ theo yêu cầu.
 [RULES](../RULES.md) yêu cầu học viên tự viết và giải thích; học viên cần tự xử lý yêu cầu

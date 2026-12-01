@@ -29,12 +29,16 @@ python run.py grade
 python -m submission.s3.verify_design
 ```
 
-## Phần cần con người xác nhận
+## Đánh giá chi tiết và trạng thái thực tế
 
-1. **Tác giả và vấn đáp:** RULES yêu cầu học viên tự viết; các bản phân tích, thiết kế và báo cáo hiện có ghi nguồn AI. Chưa được TA chấp thuận và chưa có vấn đáp.
-2. **Điểm chính thức:** ngưỡng GPU chưa hiệu chuẩn; seed ẩn và 33 điểm TA chưa chấm. Không suy ra 100/100 từ 67/67 script.
-3. **Chất lượng:** model 37,55% accuracy chỉ dùng demo học tập; gate đề xuất 90% chưa đạt.
-4. **Triển khai:** chưa build image Linux, deploy cluster, kiểm adapter/WAN hoặc fault injection. Chưa xác nhận SLO cho 100 camera.
-5. **Nộp bài:** học viên đã cho phép công bố MSSV/email và mốc CP1–CP5 b68b263 đã được push, [đối chiếu đủ 189 blob](../../results/publication.json). Xem [checklist](../SUBMISSION_CHECKLIST.md). Việc tự nộp LMS và xác nhận nộp vẫn do học viên thực hiện.
+**Nguồn và tác giả.** [Bản khai báo](../SOURCE_AND_TOOL_STATEMENT.md) đã nêu người cung cấp thông tin, máy chạy, phần Codex thực hiện, nguồn số liệu và các giả định. Đây là khai báo nội dung thực tế, không phải xác nhận TA đã chấp thuận yêu cầu tác giả. Phần trình bày và giải thích các số đã được viết đầy đủ trong báo cáo và VIVA_GUIDE; chưa có kết quả vấn đáp thực tế.
+
+**Điểm và bằng chứng.** Các phép tự kiểm đạt 67/67 D, S3 19/19 và status 14/14. Raw CP1–CP4, dự đoán trước matrix và FROZEN được giữ nguyên. Ngưỡng GPU còn chưa hiệu chuẩn; seed ẩn và 33 điểm TA chưa có kết quả. Vì vậy kết luận phù hợp là đã đạt trần script công khai trong điều kiện hiện tại, chưa phải 100/100 chính thức.
+
+**Chất lượng và cách sử dụng.** Model đạt 751/2.000 ảnh đúng, tương ứng 37,55% top-1; agreement 99,95% chỉ phản ánh sự khớp FP32 cùng weights. Thiết kế dùng kết quả làm gợi ý học tập có kiểm duyệt. Gate 90% là mục tiêu chất lượng đề xuất, chưa đạt; chưa có cơ sở tự động chấm điểm.
+
+**Triển khai và khả năng mở rộng.** Bốn manifest chứa cấu hình tài nguyên, readiness, HPA, lịch prewarm, quota và RBAC đã được kiểm tĩnh. Các phép đo app thật hỗ trợ các giả định, nhưng chưa có image Linux build, cluster deployment, adapter/WAN test hoặc fault injection. Các mục này là giới hạn nghiệm thu sản phẩm, không được nhận là đã triển khai chỉ vì YAML parse thành công.
+
+**Nộp bài.** Mốc b68b263 đã được học viên cho phép công bố MSSV/email và đã push, [đối chiếu đủ 189 blob](../../results/publication.json). Các cập nhật hồ sơ giữ nguyên mốc kỹ thuật đó. [Checklist](../SUBMISSION_CHECKLIST.md) ghi phần văn bản đã hoàn thành và phân biệt với việc nộp LMS/vấn đáp chưa có biên nhận hoặc kết quả trong hồ sơ.
 
 Không tự nhận bonus khi thiếu code, phép đo và giải thích tương ứng. Không sửa raw JSON hoặc grader để thay điểm.

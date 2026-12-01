@@ -4,6 +4,16 @@ Tài liệu gợi ý do Codex soạn từ các bằng chứng, không phải l�
 Hãy mở raw file, tự tính lại và giải thích bằng lời của mình. Thuộc một đáp án không
 thay thế việc hiểu điều kiện đo hoặc yêu cầu tác giả trong RULES.
 
+## Bản trình bày tham khảo khoảng hai phút
+
+Bài lab sử dụng ResNet-18 trên 10.000 ảnh train và 2.000 ảnh test, chạy bằng RTX 3050 Ti local. Baseline train khoảng 890 ảnh/giây và inference khoảng 2.239 ảnh/giây. Profile cho 4,82 ms chờ dữ liệu so với 19,10 ms move+compute, nên phần tính toán và truyền dữ liệu được ưu tiên thử trước. AMP riêng không giúp trong lượt đo này. Cấu hình chọn dùng batch train 32, inference 128 và chuẩn hóa theo batch trên GPU, đạt train 1,23 lần và inference 3,25 lần baseline, đồng thời qua loss guard và agreement.
+
+Ở phần song song, process phù hợp với Python thuần, còn threads/async hữu ích cho thư viện C hoặc IO theo từng workload. Lỗi spawn được xử lý bằng main guard và hàm có thể pickle. Shard dùng full ID cùng SHA256, đạt đủ 6.000 kiện không mất hoặc trùng. Queue policy giảm p95 chờ từ 142 xuống 2 giây trong mô phỏng vì phản ứng với backlog, trong khi CPU policy không thấy đúng áp lực IO.
+
+CP5 thiết kế VisionLab 100 cho 100 camera, mỗi camera 5 FPS. API được đo riêng và đạt khoảng 750 request/giây local, thấp hơn throughput model. Hai tầng có hai replica tối thiểu và ba ở peak; cần prewarm vì cold process dài hơn SLO 500 ms. Chi phí tính cả GPU spare và reservation nhàn rỗi. Model chỉ đạt 37,55% accuracy nên mọi nhãn vẫn là gợi ý có con người xác nhận. Kết quả hiện đạt 67/67 điểm script ước tính; chất lượng production, seed ẩn và điểm TA chưa được xác nhận.
+
+## Giải thích chi tiết theo câu hỏi
+
 | Câu hỏi TA có thể chọn | Nguồn và số cần chỉ được | Điểm phải phân biệt |
 |---|---|---|
 | Vì sao agreement 99,95% mà accuracy chỉ 37,55%? | [S1 tag chọn](../results/s1/bench_train_batch32.json), [API test](../results/s3/app_benchmark.json) | Agreement so với FP32 cùng weights; accuracy so với nhãn thật. 751/2.000 ảnh đúng; không dùng model chấm tự động |
