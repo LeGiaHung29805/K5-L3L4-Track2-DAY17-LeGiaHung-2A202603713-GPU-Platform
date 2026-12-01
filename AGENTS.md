@@ -18,7 +18,9 @@ CP2 analysis and the initial CP3 predictions. This supersedes the earlier coachi
 restriction for this task. Clearly attribute AI-authored drafts; do not claim
 student authorship or guarantee TA acceptance. Keep the assignment RULES.md intact.
 Commit initial predictions before matrix/scaling and never rewrite them afterwards.
-CP4-CP5 remain out of scope.
+The latest user request authorizes rechecking CP3 and completing CP4 locally:
+sharding, queue autoscaling, A/B simulation, S2 export, and the corresponding
+clearly attributed FINDINGS draft. CP5 remains out of scope.
 Keep Kaggle notebooks private
 unless public publication is explicitly authorized.
 The user explicitly requires an independent empty personal repository, not a fork.
@@ -39,8 +41,8 @@ Keep the current execution commits local until publication is authorized.
 - Keep the original baseline and all measured JSON unchanged. Do not invent results.
 - Never change FROZEN.sha256, its listed files, run.py, src/ or grading infrastructure.
   Preserve LF endings. Student code changes belong only in the allowed files in RULES.md.
-- For the current explicitly requested completion, draft OPTIMISE.md and the CP3
-  portion of FINDINGS.md with clear Codex attribution and actual raw sources.
+- For the current explicitly requested completion, draft OPTIMISE.md and the CP3/CP4
+  portions of FINDINGS.md with clear Codex attribution and actual raw sources.
   The student must check the course's authorship requirements before submission.
   Do not write DESIGN.* or the individual report in this scope. The existing
   submission/s3/DESIGN.md and renamed report are untouched starter templates.
