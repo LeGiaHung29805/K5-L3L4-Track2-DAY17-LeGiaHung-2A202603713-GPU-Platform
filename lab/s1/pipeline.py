@@ -28,6 +28,7 @@ IMAGE_SIZE = 64          # the camera crop size used at the sorting station
 BATCH_SIZE = 16
 INFER_BATCH = 16
 NUM_WORKERS = 0
+USE_AMP = True
 MEAN, STD = (0.491, 0.482, 0.447), (0.247, 0.243, 0.262)
 
 
@@ -65,13 +66,17 @@ def infer_loader():
 
 def train_one_epoch(model, opt, loader, device) -> list[float]:
     model.train()
+    amp_enabled = USE_AMP and device.type == "cuda"
+    scaler = torch.amp.GradScaler("cuda", enabled=amp_enabled)
     losses = []
     for step, (x, y) in enumerate(loader):
         x, y = x.to(device), y.to(device)
-        loss = F.cross_entropy(model(x), y)
+        with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=amp_enabled):
+            loss = F.cross_entropy(model(x), y)
         opt.zero_grad()
-        loss.backward()
-        opt.step()
+        scaler.scale(loss).backward()
+        scaler.step(opt)
+        scaler.update()
         losses.append(loss.item())
         if step % 100 == 0:
             print(f"  step {step:4d}  loss {np.mean(losses[-100:]):.3f}")
@@ -84,4 +89,6 @@ def prepare_for_inference(model, device):
 
 @torch.no_grad()
 def infer_step(model, x):
-    return model(x)
+    with torch.autocast(device_type=x.device.type, dtype=torch.float16,
+                        enabled=USE_AMP and x.is_cuda):
+        return model(x)
