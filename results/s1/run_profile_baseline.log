@@ -1,0 +1,26 @@
+USDT:2026-12-01 21:25:48 34488:20280 C:\actions-runner\_work\pytorch\pytorch\third_party\kineto\libkineto\src\SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-01 21:25:49 34488:20280 C:\actions-runner\_work\pytorch\pytorch\third_party\kineto\libkineto\src\SyncActivityProfilerHandler.cpp:46] profiler_stop
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us     263.605ms        76.91%     263.605ms       7.532ms            35  
+                                          ProfilerStep*        32.57%     363.707ms        78.14%     872.471ms      24.928ms       0.000us         0.00%     181.903ms       5.197ms            35  
+autograd::engine::evaluate_function: ConvolutionBack...         0.90%      10.073ms        10.67%     119.138ms     170.198us       0.000us         0.00%     131.426ms     187.751us           700  
+                                   ConvolutionBackward0         0.22%       2.424ms         9.20%     102.763ms     146.805us       0.000us         0.00%     128.569ms     183.670us           700  
+                             aten::convolution_backward         4.19%      46.758ms         8.99%     100.339ms     143.341us     128.569ms        37.51%     128.569ms     183.670us           700  
+                                Optimizer.step#SGD.step         0.00%       0.000us         0.00%       0.000us       0.000us      96.284ms        28.09%      96.284ms       2.751ms            35  
+                                Optimizer.step#SGD.step         1.48%      16.504ms         3.06%      34.198ms     977.091us       0.000us         0.00%      95.958ms       2.742ms            35  
+                                           aten::conv2d         0.20%       2.266ms         6.46%      72.097ms     102.995us       0.000us         0.00%      60.785ms      86.835us           700  
+                                      aten::convolution         0.55%       6.157ms         6.25%      69.831ms      99.758us       0.000us         0.00%      60.785ms      86.835us           700  
+                                     aten::_convolution         0.42%       4.635ms         5.70%      63.674ms      90.963us       0.000us         0.00%      60.785ms      86.835us           700  
+                                aten::cudnn_convolution         2.69%      29.995ms         5.29%      59.038ms      84.341us      60.785ms        17.73%      60.785ms      86.835us           700  
+                                    aten::_foreach_add_         0.13%       1.434ms         0.18%       2.043ms      29.184us      52.347ms        15.27%      52.347ms     747.813us            70  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 1.117s
+Self CUDA time total: 342.755ms
+
+
+per step (median):  waiting for data     4.8 ms  ██████
+                    move+compute        19.1 ms  ████████████████████████
+trace: E:\Lab_VinUni\Track2_Day17\results\s1\trace_baseline.json  (open in chrome://tracing or https://ui.perfetto.dev)
+note: this profiler loop uses the baseline step (fp32), it shows WHERE time goes, not your fixes.
