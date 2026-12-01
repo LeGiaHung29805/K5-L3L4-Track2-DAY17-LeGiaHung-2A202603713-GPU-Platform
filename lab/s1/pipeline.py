@@ -15,11 +15,12 @@ Contract with the frozen benchmark (lab/s1/bench.py) — keep these names:
 """
 from __future__ import annotations
 
+from functools import lru_cache
+
 import numpy as np
 import torch
 import torch.nn.functional as F
 import torchvision
-import torchvision.transforms as T
 from PIL import Image
 
 from lab.common import DATA
@@ -36,14 +37,27 @@ class ParcelImages(torch.utils.data.Dataset):
     def __init__(self, split: str):
         d = np.load(DATA / "cifar10k.npz")
         self.x, self.y = d[f"x_{split}"], d[f"y_{split}"]
-        self.tf = T.Compose([T.ToTensor(), T.Normalize(MEAN, STD)])
 
     def __len__(self):
         return len(self.y)
 
     def __getitem__(self, i):
         img = Image.fromarray(self.x[i]).resize((IMAGE_SIZE, IMAGE_SIZE), Image.BILINEAR)
-        return self.tf(img), int(self.y[i])
+        # Keep the reference PIL resize; transfer bytes and normalise by batch.
+        x = torch.from_numpy(np.array(img)).permute(2, 0, 1)
+        return x, int(self.y[i])
+
+
+@lru_cache(maxsize=4)
+def _normalization_tensors(device):
+    mean = torch.tensor(MEAN, device=device).view(1, 3, 1, 1)
+    std = torch.tensor(STD, device=device).view(1, 3, 1, 1)
+    return mean, std
+
+
+def _prepare_images(x):
+    mean, std = _normalization_tensors(x.device)
+    return x.float().div_(255).sub_(mean).div_(std)
 
 
 def build_model() -> torch.nn.Module:
@@ -71,6 +85,7 @@ def train_one_epoch(model, opt, loader, device) -> list[float]:
     losses = []
     for step, (x, y) in enumerate(loader):
         x = x.to(device, memory_format=torch.channels_last)
+        x = _prepare_images(x)
         y = y.to(device)
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=amp_enabled):
             loss = F.cross_entropy(model(x), y)
@@ -91,6 +106,7 @@ def prepare_for_inference(model, device):
 @torch.no_grad()
 def infer_step(model, x):
     x = x.contiguous(memory_format=torch.channels_last)
+    x = _prepare_images(x)
     with torch.autocast(device_type=x.device.type, dtype=torch.float16,
                         enabled=USE_AMP and x.is_cuda):
         return model(x)
