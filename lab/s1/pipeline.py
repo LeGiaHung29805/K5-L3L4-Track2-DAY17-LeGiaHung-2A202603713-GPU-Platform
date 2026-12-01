@@ -26,7 +26,7 @@ from PIL import Image
 from lab.common import DATA
 
 IMAGE_SIZE = 64          # the camera crop size used at the sorting station
-BATCH_SIZE = 16
+BATCH_SIZE = 32
 INFER_BATCH = 128
 NUM_WORKERS = 0
 USE_AMP = True
