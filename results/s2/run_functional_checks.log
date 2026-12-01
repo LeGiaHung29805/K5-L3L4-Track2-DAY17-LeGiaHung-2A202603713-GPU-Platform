@@ -1,0 +1,15 @@
+test_bounded_overlap_and_input_order (__main__.AsyncChecks.test_bounded_overlap_and_input_order) ... ok
+test_empty_async_input (__main__.AsyncChecks.test_empty_async_input) ... ok
+test_error_cancels_and_awaits_other_tasks (__main__.AsyncChecks.test_error_cancels_and_awaits_other_tasks) ... ok
+test_external_cancellation_cleans_up_tasks (__main__.AsyncChecks.test_external_cancellation_cleans_up_tasks) ... ok
+test_invalid_worker_count_is_rejected (__main__.AsyncChecks.test_invalid_worker_count_is_rejected) ... ok
+test_real_io_results_match_across_all_runners (__main__.IOChecks.test_real_io_results_match_across_all_runners) ... ok
+test_empty_process_input (__main__.ProcessChecks.test_empty_process_input) ... ok
+test_importing_demo_does_not_start_a_pool (__main__.ProcessChecks.test_importing_demo_does_not_start_a_pool) ... ok
+test_multiargument_cpu_work_matches_sequential (__main__.ProcessChecks.test_multiargument_cpu_work_matches_sequential) ... ok
+test_spawn_workers_return_results_in_task_order (__main__.ProcessChecks.test_spawn_workers_return_results_in_task_order) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.555s
+
+OK
