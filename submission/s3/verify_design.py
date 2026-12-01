@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import statistics
 import subprocess
+from urllib.parse import unquote, urlsplit
 
 import yaml
 
@@ -133,18 +134,31 @@ def main():
     assert rules[0]["verbs"] == ["patch"] and set(rules[0]["resourceNames"]) == {"visionlab-api", "visionlab-gpu"}
 
     links = 0
-    for relative in ("submission/s3/DESIGN.md", "submission/s3/RUBRIC_REVIEW.md", "report/individual/2A202603713_LeGiaHung.md"):
+    for relative in ("submission/s3/DESIGN.md", "submission/s3/RUBRIC_REVIEW.md", "report/individual/2A202603713_LeGiaHung.md",
+                     "README.md", "submission/README.md", "submission/SUBMISSION_CHECKLIST.md", "submission/VIVA_GUIDE.md"):
         path = ROOT / relative
         text = path.read_text(encoding="utf-8")
-        assert "Codex" in text and "@@" not in text
+        assert "@@" not in text
+        if relative != "README.md":
+            assert "Codex" in text
         for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text):
             if "://" not in target and not target.startswith("#"):
-                assert (path.parent / target.split("#")[0]).resolve().exists(), (relative, target)
+                local_path = unquote(urlsplit(target).path)
+                assert (path.parent / local_path).resolve().exists(), (relative, target)
                 links += 1
     report = (ROOT / "report/individual/2A202603713_LeGiaHung.md").read_text(encoding="utf-8")
     assert all(value in report for value in ("L3A", "01/12/2026", "legiahung2908@gmail.com", "2A202603713"))
     score = read("results/score_public.json")
     assert score["total"] == [67, 67]
+    publication = read("results/publication.json") if (ROOT / "results/publication.json").exists() else None
+    pending = ["Student authorship requirements and TA oral review", "Hidden grading and GPU threshold calibration",
+               "Linux container build/cluster custom-metrics setup/WAN and failure-injection validation",
+               "Student LMS submission"]
+    if publication is None:
+        pending.append("Permission to publish public repository changes")
+    else:
+        assert publication["approved_commit"] == publication["verified_published_commit"]
+        assert publication["all_blob_shas_match_local"] and publication["visibility"] == "PUBLIC"
     result = {"recorded_by": "Codex execution assistant", "verified_at_utc": datetime.now(timezone.utc).isoformat(),
               "s3_checks": [sum(ok for _, ok, _ in checks), len(checks)], "public_script_total": score["total"],
               "frozen_files_verified": len(frozen), "cp1_cp4_raw_json_preserved": len(protected),
@@ -152,9 +166,8 @@ def main():
               "manifest_files": 4, "manifest_resources": len(resources), "manifest_wiring_static_audit": "PASS",
               "cost_includes_reserved_idle_and_spare_gpus": True, "local_links_verified": links,
               "model_test_accuracy": 0.3755, "model_is_advisory_only": True,
-              "pending": ["Student authorship requirements and TA oral review", "Hidden grading and GPU threshold calibration",
-                          "Linux container build/cluster custom-metrics setup/WAN and failure-injection validation",
-                          "Permission to publish public repository changes, then student LMS submission"]}
+              "approved_milestone_published": publication["verified_published_commit"] if publication else None,
+              "pending": pending}
     (ROOT / "results/verification_cp5.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                                                       encoding="utf-8", newline="\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))

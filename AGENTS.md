@@ -23,18 +23,24 @@ sharding, queue autoscaling, A/B simulation, S2 export, and the corresponding
 clearly attributed FINDINGS draft. The latest request now also authorizes CP5:
 create an attributed design, 2-4 manifests, a report draft, and rubric checks using
 the measured S1/S2 evidence. A small local application benchmark is authorized to
-validate design assumptions. Do not deploy, purchase cloud capacity, push, or submit
-to LMS without authorization. Clearly distinguish measured and assumed numbers.
+validate design assumptions. The user has now explicitly authorized public push
+of CP1-CP5 at b68b263 including MSSV and the supplied email, and completion of
+missing submission material. The approved commit has been published to origin/main.
+This authorization persists for the related submission-completion follow-ups;
+do not request the same publication consent again. Do not deploy, purchase cloud
+capacity, or submit to LMS automatically. Distinguish measured and assumed numbers.
 Keep Kaggle notebooks private
 unless public publication is explicitly authorized.
 The user explicitly requires an independent empty personal repository, not a fork.
-The canonical personal repo is independent (fork=false) and now contains the exact
-public assignment source/history on main at 0e3f49c9c6068d3bbd926c4242df41347cfad4dd.
-Only upstream/main was published; the earlier Windows setup commits were not pushed.
+The canonical personal repo is independent (fork=false). The original assignment
+source/history at 0e3f49c9c6068d3bbd926c4242df41347cfad4dd is preserved as an
+ancestor of the approved public CP1-CP5 commit b68b263. The complete approved
+execution history was pushed, then verified against the public Git tree.
 The accidentally created fork was preserved under the same name plus -fork-backup.
 For any later Kaggle session follow docs/setup.md: clone the assignment repo,
 rename origin to upstream, then add the independent personal repo as origin.
-Keep the current execution commits local until publication is authorized.
+The public publication receipt is results/publication.json. Keep the historical
+CP1-CP5 measurements intact when updating submission documentation.
 
 - Read RULES.md, RUBRIC.md and CHECKPOINTS.md before assignment work.
 - Default to coaching: explain the next small step, its rubric criteria and the

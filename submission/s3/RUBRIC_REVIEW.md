@@ -35,6 +35,6 @@ python -m submission.s3.verify_design
 2. **Điểm chính thức:** ngưỡng GPU chưa hiệu chuẩn; seed ẩn và 33 điểm TA chưa chấm. Không suy ra 100/100 từ 67/67 script.
 3. **Chất lượng:** model 37,55% accuracy chỉ dùng demo học tập; gate đề xuất 90% chưa đạt.
 4. **Triển khai:** chưa build image Linux, deploy cluster, kiểm adapter/WAN hoặc fault injection. Chưa xác nhận SLO cho 100 camera.
-5. **Nộp bài:** commit hiện giữ local; chưa push bản mới hoặc tự nộp LMS. Cần xác nhận công bố MSSV/email và nguồn AI trên repo công khai.
+5. **Nộp bài:** học viên đã cho phép công bố MSSV/email và mốc CP1–CP5 b68b263 đã được push, [đối chiếu đủ 189 blob](../../results/publication.json). Xem [checklist](../SUBMISSION_CHECKLIST.md). Việc tự nộp LMS và xác nhận nộp vẫn do học viên thực hiện.
 
 Không tự nhận bonus khi thiếu code, phép đo và giải thích tương ứng. Không sửa raw JSON hoặc grader để thay điểm.

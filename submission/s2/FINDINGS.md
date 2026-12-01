@@ -178,7 +178,7 @@ Chưa chạy `--live`, chưa đo tác động mất worker, network failure ho�
 
 ### 5.6. Kết quả tổng hợp
 
-[results/s2.json](../../results/s2.json) được xuất bằng CLI gốc, gồm matrix, scaling, shard và cả hai policy CPU/queue. Export lược bỏ timeline; raw JSON vẫn giữ timeline đầy đủ. [Dự đoán](predictions.yaml) và toàn bộ raw CP3 được giữ nguyên khi làm CP4. CP5 và báo cáo cá nhân chưa thực hiện trong phạm vi hiện tại.
+[results/s2.json](../../results/s2.json) được xuất bằng CLI gốc, gồm matrix, scaling, shard và cả hai policy CPU/queue. Export lược bỏ timeline; raw JSON vẫn giữ timeline đầy đủ. [Dự đoán](predictions.yaml) và toàn bộ raw CP3 được giữ nguyên khi làm CP4. CP5 đã được hoàn thiện trong bước tiếp theo: [DESIGN](../s3/DESIGN.md) và [báo cáo cá nhân](../../report/individual/2A202603713_LeGiaHung.md); các raw S2 ở checkpoint này được giữ nguyên.
 
 ## 6. Nguồn và công cụ
 

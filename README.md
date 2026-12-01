@@ -1,5 +1,20 @@
 # LAB 17 · Từ một GPU đến một cụm
 
+## Bài nộp LeGiaHung · 2A202603713
+
+**L3A · Day17 ngày 01/12/2026 · GPU local RTX 3050 Ti.**
+
+- [Trang tổng hợp CP1–CP5](submission/README.md)
+- [Báo cáo cá nhân](report/individual/2A202603713_LeGiaHung.md)
+- [Checklist và bước nộp LMS](submission/SUBMISSION_CHECKLIST.md)
+- [Đối chiếu rubric](submission/s3/RUBRIC_REVIEW.md)
+
+Bản CP1–CP5 đã được duyệt và công bố tại [b68b263](https://github.com/LeGiaHung29805/K5-L3L4-Track2-DAY17-LeGiaHung-2A202603713-GPU-Platform/commit/b68b263ec3c9db2dd0a5352516c0f0794584ee0a).
+Tự kiểm đạt **67/67 điểm script ước tính**, S3 **19/19**, status **14/14**.
+Các bản phân tích có ghi nguồn AI; điểm TA, yêu cầu tác giả và seed ẩn chưa được xác nhận.
+
+---
+
 > **Bài cá nhân · K5 · dùng chung L3/L4 · Track 2 · Day17**
 > **AI20K · GĐ2 · AI Infrastructure & GPU Platform** · thực hành 11:00–12:45, kiểm tra tiến độ 12:45–13:00.
 > **Hạn nộp: 23:59 GMT+7 ngày học Day17**, theo lịch lớp; mỗi học viên tự nộp link repo trên LMS.
