@@ -1,0 +1,11 @@
+[s1] train · tag=deferred_loss
+  step    0  loss 2.512
+  step  100  loss 3.658
+  step  200  loss 2.238
+  step  300  loss 2.096
+  step  400  loss 2.015
+  step  500  loss 1.947
+  step  600  loss 1.864
+     789 img/s · epoch 12.7s
+[s1] infer · tag=deferred_loss
+     7417 img/s · p50 5.66 ms · p95 9.77 ms · cold 0.2s · agreement 0.998
