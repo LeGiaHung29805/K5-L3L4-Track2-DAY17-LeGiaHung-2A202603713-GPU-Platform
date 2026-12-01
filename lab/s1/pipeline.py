@@ -93,10 +93,12 @@ def train_one_epoch(model, opt, loader, device) -> list[float]:
         scaler.scale(loss).backward()
         scaler.step(opt)
         scaler.update()
-        losses.append(loss.item())
+        # Retain detached scalar tensors; copy them to the CPU once per epoch.
+        losses.append(loss.detach())
         if step % 100 == 0:
-            print(f"  step {step:4d}  loss {np.mean(losses[-100:]):.3f}")
-    return losses
+            recent = torch.stack(losses[-100:]).mean().item()
+            print(f"  step {step:4d}  loss {recent:.3f}")
+    return torch.stack(losses).cpu().tolist()
 
 
 def prepare_for_inference(model, device):
