@@ -191,6 +191,8 @@ def onnx_run(args):
     import onnx
     import onnxruntime as ort
 
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
     image = cv2.imread(str(SOURCE / "assets/dog.jpg"))
     cpu = preprocess(image)[None]
     current = model().cuda()
@@ -207,7 +209,7 @@ def onnx_run(args):
     options.profile_file_prefix = str(ROOT / "results/yolox/ort_profile")
     # Importing torch first loads CUDA 12 / cuDNN 9 DLLs (official ORT recommendation).
     session = ort.InferenceSession(str(path), sess_options=options, providers=[
-        ("CUDAExecutionProvider", {"gpu_mem_limit": str(1024**3), "cudnn_conv_algo_search": "HEURISTIC"}),
+        ("CUDAExecutionProvider", {"gpu_mem_limit": str(1024**3), "cudnn_conv_algo_search": "HEURISTIC", "use_tf32": "0"}),
         "CPUExecutionProvider"])
     session.disable_fallback()
     assert session.get_providers()[0] == "CUDAExecutionProvider", session.get_providers()

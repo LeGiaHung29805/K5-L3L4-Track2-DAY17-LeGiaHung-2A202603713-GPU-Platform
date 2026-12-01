@@ -58,7 +58,8 @@ def child(args):
 
 
 def main(args):
-    binaries = list((ROOT / "data/python").glob("cpython-3.14*freethreaded*/python.exe"))
+    # uv also creates a version-alias junction (3.14 -> 3.14.x) on Windows.
+    binaries = sorted({p.resolve() for p in (ROOT / "data/python").glob("cpython-3.14*freethreaded*/python.exe")})
     assert len(binaries) == 1, binaries
     binary = binaries[0]
     commands = []
