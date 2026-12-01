@@ -12,7 +12,14 @@ baseline, profiling, individual optimisation experiments, and Git evidence.
 This is explicit authorization for those lab commands and code edits. Use the
 existing .venv/Scripts/python.exe with -X utf8 from this repository root.
 Regenerate the local environment checks using the original lab commands.
-CP3-CP5 are outside the current execution request. Keep Kaggle notebooks private
+The latest follow-up also authorizes finishing CP2 technical work and implementing
+CP3 locally. The user explicitly followed up asking Codex to write the remaining
+CP2 analysis and the initial CP3 predictions. This supersedes the earlier coaching
+restriction for this task. Clearly attribute AI-authored drafts; do not claim
+student authorship or guarantee TA acceptance. Keep the assignment RULES.md intact.
+Commit initial predictions before matrix/scaling and never rewrite them afterwards.
+CP4-CP5 remain out of scope.
+Keep Kaggle notebooks private
 unless public publication is explicitly authorized.
 The user explicitly requires an independent empty personal repository, not a fork.
 The canonical personal repo is independent (fork=false) and now contains the exact
@@ -32,13 +39,14 @@ Keep the current execution commits local until publication is authorized.
 - Keep the original baseline and all measured JSON unchanged. Do not invent results.
 - Never change FROZEN.sha256, its listed files, run.py, src/ or grading infrastructure.
   Preserve LF endings. Student code changes belong only in the allowed files in RULES.md.
-- Reports and analyses must be student-authored. Do not write OPTIMISE.md,
-  FINDINGS.md, DESIGN.* or the individual report for the student. The existing
+- For the current explicitly requested completion, draft OPTIMISE.md and the CP3
+  portion of FINDINGS.md with clear Codex attribution and actual raw sources.
+  The student must check the course's authorship requirements before submission.
+  Do not write DESIGN.* or the individual report in this scope. The existing
   submission/s3/DESIGN.md and renamed report are untouched starter templates.
-- submission/s2/predictions.yaml is currently an unfilled starter. The setup commit
-  is not a prediction submission. The student must fill nine predictions and reasons,
-  choose n_workers, then commit before the first matrix run. Never change predictions
-  after measuring.
+- The user explicitly authorized Codex to draft nine initial S2 predictions and
+  reasons and select n_workers. Mark this authorship in predictions.yaml and commit
+  before the first matrix run. Never change predictions after measuring.
 - For the current local GPU run, use the already installed CUDA .venv. Do not
   install a CPU-only torch wheel over it.
 - origin is the student's repository; upstream is the assignment repository.

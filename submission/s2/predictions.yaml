@@ -1,8 +1,21 @@
-# Section 2 · write this BEFORE `python run.py s2 matrix`. The run records when this file was saved.
-# check local suggests a worker count. Choose n_workers below before you predict.
-# matrix uses this count; an explicit --n must match it. Do not edit after measuring.
-# A number and one sentence of why. Wrong predictions cost nothing; missing reasoning does.
-n_workers: 0
-w1_route_cost:   {threads: 0.0, processes: 0.0, async: 0.0, why: ""}
-w2_checksum:     {threads: 0.0, processes: 0.0, async: 0.0, why: ""}
-w3_remote_call:  {threads: 0.0, processes: 0.0, async: 0.0, why: ""}
+# Initial forecasts, written before the first matrix measurement.
+# Authorship: Codex proposed these estimates at the student's explicit request.
+# These are hypotheses, not measured results or claims of student authorship.
+# Course RULES.md requires the student's own predictions; retain this provenance.
+# Do not change any estimate or reason after measuring.
+n_workers: 4
+w1_route_cost:
+  threads: 0.95
+  processes: 2.5
+  async: 1.0
+  why: "Python thuan giu GIL nen threads du kien khong tang toc; 4 processes co the dung nhieu core nhung ton spawn/IPC; CPU work trong coroutine van chan event loop nen async gan tuan tu."
+w2_checksum:
+  threads: 3.0
+  processes: 2.5
+  async: 1.0
+  why: "hashlib xu ly block lon bang C va nha GIL nen threads co the chay song song; processes cung song song nhung ton khoi dong; ham checksum dong bo trong coroutine khong co await nen async van tuan tu."
+w3_remote_call:
+  threads: 3.8
+  processes: 3.2
+  async: 3.9
+  why: "IO cho server 60 ms co the chong lap voi 4 yeu cau dang chay; threads va async gan 4x nhung co overhead; processes ton spawn/IPC nen du kien thap hon."
